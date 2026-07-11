@@ -1,4 +1,4 @@
-function calculatedStreak(checkIns) {
+function calculatedStreak(checkIns: boolean[] ): number {
     let streak = 0;
 
     for(let i = checkIns.length - 1; i >= 0; i--) {
@@ -23,4 +23,3 @@ console.log("Test 2 (except 3):", test2);
 console.log("Test 3 (except 0):", test3);
 console.log("Test 4 (except 0):", test4);
 
-module.exports = { calculatedStreak };

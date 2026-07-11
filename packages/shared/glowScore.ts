@@ -1,4 +1,4 @@
-function physicalScore(gymDays, waterGlasses, sleepHours) {
+function physicalScore(gymDays: number, waterGlasses: number, sleepHours: number) {
 
     const gymPoints = gymDays * 10;
     const waterPoints = waterGlasses * 5;
@@ -9,14 +9,14 @@ function physicalScore(gymDays, waterGlasses, sleepHours) {
     return Math.max(Math.min(total, 100), 0);
 }
 
-function spiritualScore(prayersCompleted, totalPrayers) {
+function spiritualScore(prayersCompleted: number, totalPrayers: number) {
 
     const percentage = (prayersCompleted / totalPrayers) * 100;
 
     return Math.round(percentage);
 }
 
-function overallGlowScore(physical, mental, confidence, spiritual, growth) {
+function overallGlowScore(physical: number, mental: number, confidence: number, spiritual: number, growth: number): number {
     const total = physical + mental + confidence + spiritual + growth;
     const average = total / 5;
     return Math.round(average);
@@ -31,5 +31,5 @@ console.log("Spiritual score:", spiritual);
 const overall = overallGlowScore(physical, 70, 65, spiritual, 80);
 console.log("Overall Glow Score:", overall);
 
-module.exports = {physicalScore, spiritualScore, overallGlowScore };
 
+import type { GlowScore } from "./types";
