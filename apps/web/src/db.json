@@ -1,0 +1,9 @@
+{
+  "habits": [
+    { "id": "1", "name": "Drink 8 glasses of water", "pillar": "physical" },
+    { "id": "2", "name": "Journal before bed", "pillar": "mental" },
+    { "id": "3", "name": "Pray on time", "pillar": "spiritual" },
+    { "id": "4", "name": "recite/read 20 pages of Quran ", "pillar": "spiritual"},
+    { "id": "5", "name": "Night skincare ", "pillar": "physical" }
+  ]
+}

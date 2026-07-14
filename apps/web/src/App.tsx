@@ -1,23 +1,48 @@
 import HabitCard from "./components/HabitCard";
+import { useState, useEffect } from "react";
 
-const mockHabits =  [
-  {id: "1", name: "Drink 8 glasses of water", pillar: "physical"},
-  {id: "2", name: "Journal before bed", pillar: "mental"},
-  {id: "3", name: "Pray on time", pillar: "spiritual"},
-  {id: "4", name: "recite/read 20 pages of Quran ", pillar: "spiritual"},
-  {id: "5", name: "Night skincare ", pillar: "physical"},
-
-
-];
+interface Habit {
+  id: string;
+  name: string;
+  pillar: string;
+}
 
 function App() {
+
+  const [habits, setHabits] = useState<Habit[]>([]);
+
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    async function fetchHabits() {
+      try {
+        const response = await fetch("http://localhost:3001/habits");
+        const data = await response.json();
+        setHabits(data);
+      }
+
+      catch (error) {
+        console.log("Failed to fetch habits:", error);
+      }
+
+      finally {
+        setLoading(false);
+      }
+    }
+    fetchHabits();
+  }, []);
   return (
     <div>
       <h1> Chaba Ta3i 🌸 </h1>
       <p>Your glow-up journey starts here .</p>
-      {mockHabits.map((habit)=> (
+      {loading ? (
+        <p>Loading habits ...</p>
+      ):(
+        habits.map((habit)=> (
         <HabitCard key={habit.id} name={habit.name} pillar={habit.pillar} />
-      ))}
+      ))
+      )}
+      
     </div>
   );  
 }
