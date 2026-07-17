@@ -1,63 +1,28 @@
-import HabitCard from "./components/HabitCard";
-import AddHabitForm from "./components/AddHabitForm";
-import { useState, useEffect } from "react";
-
-interface Habit {
-  id: string;
-  name: string;
-  pillar: string;
-}
+import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
+import Dashboard from "./pages/Dashboard";
+import Login from "./pages/Login";
+import Journal from "./pages/Journal";
+import Chat from "./pages/Chat";
 
 function App() {
-
-  const [habits, setHabits] = useState<Habit[]>([]);
-
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    async function fetchHabits() {
-      try {
-        const response = await fetch("http://localhost:3001/habits");
-        const data = await response.json();
-        setHabits(data);
-      }
-
-      catch (error) {
-        console.log("Failed to fetch habits:", error);
-      }
-
-      finally {
-        setLoading(false);
-      }
-    }
-    fetchHabits();
-  }, []);
-
-  function handleAddHabit(name: string, pillar: string) {
-    const newHabit: Habit = {
-      id: Date.now().toString(),
-      name,
-      pillar,
-    };
-
-
-    setHabits([...habits, newHabit]);
-  }
   return (
-    <div>
-      <h1> Chaba Ta3i 🌸 </h1>
-      <p>Your glow-up journey starts here .</p>
-      <AddHabitForm onAdd={handleAddHabit}/>
-      {loading ? (
-        <p>Loading habits ...</p>
-      ):(
-        habits.map((habit)=> (
-        <HabitCard key={habit.id} name={habit.name} pillar={habit.pillar} />
-      ))
-      )}
+    <BrowserRouter>
+    <nav style={{marginBottom: "16px"}}>
+      <Link to="/" style={{marginRight: "12px"}}>Dashboard</Link>
+      <Link to="/login" style={{marginRight: "12px"}}>Login</Link>
+      <Link to="/journal" style={{marginRight: "12px"}}>Journal</Link>
+      <Link to="/chat">Chat</Link>
+    </nav>
 
-    </div>
-  );  
+    <Routes>
+      <Route path="/" element={<Dashboard />} />
+      <Route path="/login" element={<Login />} />
+      <Route path="/journal" element={<Journal />} />
+      <Route path="/chat" element={<Chat />} />
+
+    </Routes>
+    </BrowserRouter>
+  );
 }
 
 export default App;
