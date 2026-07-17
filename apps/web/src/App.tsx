@@ -1,4 +1,5 @@
 import HabitCard from "./components/HabitCard";
+import AddHabitForm from "./components/AddHabitForm";
 import { useState, useEffect } from "react";
 
 interface Habit {
@@ -31,10 +32,22 @@ function App() {
     }
     fetchHabits();
   }, []);
+
+  function handleAddHabit(name: string, pillar: string) {
+    const newHabit: Habit = {
+      id: Date.now().toString(),
+      name,
+      pillar,
+    };
+
+
+    setHabits([...habits, newHabit]);
+  }
   return (
     <div>
       <h1> Chaba Ta3i 🌸 </h1>
       <p>Your glow-up journey starts here .</p>
+      <AddHabitForm onAdd={handleAddHabit}/>
       {loading ? (
         <p>Loading habits ...</p>
       ):(
@@ -42,7 +55,7 @@ function App() {
         <HabitCard key={habit.id} name={habit.name} pillar={habit.pillar} />
       ))
       )}
-      
+
     </div>
   );  
 }
