@@ -1,0 +1,71 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ---- Models ----
+// Each "model" here becomes a real table in your Postgres database.
+
+model User {
+  id           String   @id @default(uuid())
+  email        String   @unique
+  passwordHash String
+  name         String
+  createdAt    DateTime @default(now())
+
+  // These lines don't create columns — they tell Prisma "one User can have
+  // many of these related rows," enabling easy queries like user.habits later.
+  habits       Habit[]
+  moods        Mood[]
+  chatMessages ChatMessage[]
+}
+
+model Habit {
+  id        String   @id @default(uuid())
+  name      String
+  pillar    String   // "physical" | "mental" | "confidence" | "spiritual" | "growth"
+  frequency String   @default("daily")
+  createdAt DateTime @default(now())
+
+  // Foreign key relationship: every Habit belongs to exactly one User.
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+
+  checkIns  CheckIn[]
+}
+
+model CheckIn {
+  id        String   @id @default(uuid())
+  date      DateTime
+  completed Boolean  @default(true)
+
+  habitId   String
+  habit     Habit    @relation(fields: [habitId], references: [id])
+}
+
+model Mood {
+  id        String   @id @default(uuid())
+  moodEmoji String
+  note      String
+  date      DateTime @default(now())
+
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+}
+
+model ChatMessage {
+  id        String   @id @default(uuid())
+  sender    String   // "user" | "coach"
+  content   String
+  createdAt DateTime @default(now())
+
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+}
