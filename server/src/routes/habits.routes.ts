@@ -88,4 +88,24 @@ router.delete("/:id", requireAuth, async (req: AuthRequest, res) => {
   }
 });
 
+import { calculateStreak } from "../services/streak.service.js";
+
+// GET /habits/:id/streak — returns the real current streak for one habit.
+router.get("/:id/streak", requireAuth, async (req: AuthRequest, res) => {
+  try {
+    const id = req.params.id as string;
+
+    const habit = await prisma.habit.findUnique({ where: { id } });
+    if (!habit || habit.userId !== req.userId) {
+      return res.status(404).json({ error: "Habit not found" });
+    }
+
+    const streak = await calculateStreak(id);
+    res.json({ habitId: id, streak });
+  } catch (error) {
+    console.log("Get streak error:", error);
+    res.status(500).json({ error: "Failed to calculate streak" });
+  }
+});
+
 export default router;
