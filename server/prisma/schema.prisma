@@ -1,6 +1,8 @@
 // This is your Prisma schema file,
 // learn more about it in the docs: https://pris.ly/d/prisma-schema
 
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
 generator client {
   provider = "prisma-client"
   output   = "../src/generated/prisma"
@@ -10,9 +12,6 @@ datasource db {
   provider = "postgresql"
 }
 
-// ---- Models ----
-// Each "model" here becomes a real table in your Postgres database.
-
 model User {
   id           String   @id @default(uuid())
   email        String   @unique
@@ -20,8 +19,6 @@ model User {
   name         String
   createdAt    DateTime @default(now())
 
-  // These lines don't create columns — they tell Prisma "one User can have
-  // many of these related rows," enabling easy queries like user.habits later.
   habits       Habit[]
   moods        Mood[]
   chatMessages ChatMessage[]
@@ -30,11 +27,10 @@ model User {
 model Habit {
   id        String   @id @default(uuid())
   name      String
-  pillar    String   // "physical" | "mental" | "confidence" | "spiritual" | "growth"
+  pillar    String
   frequency String   @default("daily")
   createdAt DateTime @default(now())
 
-  // Foreign key relationship: every Habit belongs to exactly one User.
   userId    String
   user      User     @relation(fields: [userId], references: [id])
 
@@ -62,7 +58,7 @@ model Mood {
 
 model ChatMessage {
   id        String   @id @default(uuid())
-  sender    String   // "user" | "coach"
+  sender    String
   content   String
   createdAt DateTime @default(now())
 
