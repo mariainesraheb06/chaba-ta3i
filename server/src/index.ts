@@ -24,3 +24,8 @@ import { requireAuth, type AuthRequest } from "./middleware/auth.middleware.js";
 app.get("/me", requireAuth, (req: AuthRequest, res) => {
   res.json({ userId: req.userId });
 });
+
+import habitRoutes from "./routes/habits.routes.js";
+
+// add this line alongside your other app.use lines:
+app.use("/habits", habitRoutes);
