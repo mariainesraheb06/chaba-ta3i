@@ -29,3 +29,10 @@ import habitRoutes from "./routes/habits.routes.js";
 
 // add this line alongside your other app.use lines:
 app.use("/habits", habitRoutes);
+
+import checkinRoutes from "./routes/checkins.routes.js";
+import moodRoutes from "./routes/moods.routes.js";
+
+// add alongside your other app.use lines:
+app.use("/checkins", checkinRoutes);
+app.use("/moods", moodRoutes);
