@@ -1,0 +1,53 @@
+// apps/web/src/lib/api.ts
+const API_URL = "http://localhost:3000";
+
+// Gets the saved token from browser storage, so every request can prove who's logged in.
+function getToken(): string | null {
+  return localStorage.getItem("token");
+}
+
+// A small wrapper around fetch that automatically attaches the auth token
+// and the base URL, so every other file doesn't repeat this boilerplate.
+async function apiFetch(path: string, options: RequestInit = {}) {
+  const token = getToken();
+
+  const response = await fetch(`${API_URL}${path}`, {
+    ...options,
+    headers: {
+      "Content-Type": "application/json",
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      ...options.headers,
+    },
+  });
+
+  if (!response.ok) {
+    const errorData = await response.json().catch(() => ({}));
+    throw new Error(errorData.error || "Something went wrong");
+  }
+
+  // Handle empty responses (like DELETE calls that return 204 No Content).
+  if (response.status === 204) return null;
+
+  return response.json();
+}
+
+export const api = {
+  signup: (email: string, password: string, name: string) =>
+    apiFetch("/auth/signup", { method: "POST", body: JSON.stringify({ email, password, name }) }),
+
+  login: (email: string, password: string) =>
+    apiFetch("/auth/login", { method: "POST", body: JSON.stringify({ email, password }) }),
+
+  getHabits: () => apiFetch("/habits"),
+
+  createHabit: (name: string, pillar: string) =>
+    apiFetch("/habits", { method: "POST", body: JSON.stringify({ name, pillar }) }),
+
+  createCheckIn: (habitId: string, date: string, completed: boolean) =>
+    apiFetch("/checkins", { method: "POST", body: JSON.stringify({ habitId, date, completed }) }),
+
+  getMoods: () => apiFetch("/moods"),
+
+  createMood: (moodEmoji: string, note: string) =>
+    apiFetch("/moods", { method: "POST", body: JSON.stringify({ moodEmoji, note }) }),
+};

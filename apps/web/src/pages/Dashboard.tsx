@@ -4,6 +4,7 @@ import HabitCard from "../components/HabitCard";
 import AddHabitForm from "../components/AddHabitForm";
 import GlowMeter from "../components/GlowMeter";
 import { useHabitsStore } from "../store/useHabitsStore";
+import { api } from "../lib/api";
 
 function Dashboard() {
   const habits = useHabitsStore((state) => state.habits);
@@ -11,15 +12,16 @@ function Dashboard() {
   const addHabit = useHabitsStore((state) => state.addHabit);
 
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
   useEffect(() => {
     async function fetchHabits() {
       try {
-        const response = await fetch("http://localhost:3001/habits");
-        const data = await response.json();
+        // Real backend call now, instead of json-server.
+        const data = await api.getHabits();
         setHabits(data);
-      } catch (error) {
-        console.log("Failed to fetch habits:", error);
+      } catch (err) {
+        setError(err instanceof Error ? err.message : "Failed to load habits");
       } finally {
         setLoading(false);
       }
@@ -27,8 +29,13 @@ function Dashboard() {
     fetchHabits();
   }, []);
 
-  function handleAddHabit(name: string, pillar: string) {
-    addHabit({ id: Date.now().toString(), name, pillar });
+  async function handleAddHabit(name: string, pillar: string) {
+    try {
+      const newHabit = await api.createHabit(name, pillar);
+      addHabit(newHabit);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Failed to add habit");
+    }
   }
 
   return (
@@ -36,10 +43,11 @@ function Dashboard() {
       <h1 className="text-3xl font-bold text-pink-600 text-center">Chaba Ta3i 🌸</h1>
       <p className="text-gray-500 text-center mb-6">Your glow-up journey starts here.</p>
 
-      {/* Hardcoded 65 for now — real calculation comes in Phase 3 (backend) */}
       <GlowMeter score={65} />
 
       <AddHabitForm onAdd={handleAddHabit} />
+
+      {error && <p className="text-red-500 mb-3">{error}</p>}
 
       {loading ? (
         <p className="text-gray-400">Loading habits...</p>
