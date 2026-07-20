@@ -7,6 +7,7 @@ import habitRoutes from "./routes/habits.routes.js";
 import checkinRoutes from "./routes/checkins.routes.js";
 import moodRoutes from "./routes/moods.routes.js";
 import { requireAuth, type AuthRequest } from "./middleware/auth.middleware.js";
+import chatRoutes from "./routes/chat.routes.js";
 
 const app = express();
 const PORT = 3000;
@@ -30,3 +31,7 @@ app.use("/moods", moodRoutes);
 app.listen(PORT, () => {
   console.log(`Server running on http://localhost:${PORT}`);
 });
+
+
+// add alongside your other app.use lines:
+app.use("/chat", chatRoutes);
