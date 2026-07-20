@@ -1,32 +1,48 @@
 // apps/web/src/pages/Journal.tsx
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { api } from "../lib/api";
 
-interface JournalEntry {
+interface Mood {
   id: string;
-  mood: string;
+  moodEmoji: string;
   note: string;
+  date: string;
 }
 
 const moods = ["😞", "😐", "🙂", "😄", "🤩"];
 
 function Journal() {
-  const [entries, setEntries] = useState<JournalEntry[]>([]);
+  const [entries, setEntries] = useState<Mood[]>([]);
   const [selectedMood, setSelectedMood] = useState("🙂");
   const [note, setNote] = useState("");
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
-  function handleSubmit(e: React.FormEvent) {
+  useEffect(() => {
+    async function fetchMoods() {
+      try {
+        const data = await api.getMoods();
+        setEntries(data);
+      } catch (err) {
+        setError(err instanceof Error ? err.message : "Failed to load journal entries");
+      } finally {
+        setLoading(false);
+      }
+    }
+    fetchMoods();
+  }, []);
+
+  async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (note.trim() === "") return;
 
-    const newEntry: JournalEntry = {
-      id: Date.now().toString(),
-      mood: selectedMood,
-      note,
-    };
-
-    // Adding the newest entry to the FRONT of the array (spread order matters here)
-    setEntries([newEntry, ...entries]);
-    setNote("");
+    try {
+      const newEntry = await api.createMood(selectedMood, note);
+      setEntries([newEntry, ...entries]);
+      setNote("");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Failed to save entry");
+    }
   }
 
   return (
@@ -62,14 +78,18 @@ function Journal() {
         </button>
       </form>
 
-      <div>
-        {entries.map((entry) => (
+      {error && <p className="text-red-500 mb-3">{error}</p>}
+
+      {loading ? (
+        <p className="text-gray-400">Loading entries...</p>
+      ) : (
+        entries.map((entry) => (
           <div key={entry.id} className="border rounded-lg p-3 mb-2 bg-white">
-            <span className="text-xl mr-2">{entry.mood}</span>
+            <span className="text-xl mr-2">{entry.moodEmoji}</span>
             <span className="text-gray-700">{entry.note}</span>
           </div>
-        ))}
-      </div>
+        ))
+      )}
     </div>
   );
 }
