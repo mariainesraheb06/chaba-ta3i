@@ -17,3 +17,10 @@ app.use("/auth", authRoutes);
 app.listen(PORT, () => {
   console.log(`Server running on http://localhost:${PORT}`);
 });
+
+import { requireAuth, type AuthRequest } from "./middleware/auth.middleware.js";
+
+// Add this route anywhere after app.use(express.json()):
+app.get("/me", requireAuth, (req: AuthRequest, res) => {
+  res.json({ userId: req.userId });
+});
