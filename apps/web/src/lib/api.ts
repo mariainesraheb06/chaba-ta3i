@@ -32,6 +32,11 @@ async function apiFetch(path: string, options: RequestInit = {}) {
 }
 
 export const api = {
+    getChatHistory: () => apiFetch("/chat/history"),
+
+  sendChatMessage: (message: string) =>
+    apiFetch("/chat", { method: "POST", body: JSON.stringify({ message }) }),
+  
   signup: (email: string, password: string, name: string) =>
     apiFetch("/auth/signup", { method: "POST", body: JSON.stringify({ email, password, name }) }),
 
