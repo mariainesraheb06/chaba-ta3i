@@ -3,6 +3,7 @@ import Dashboard from "./pages/Dashboard";
 import Login from "./pages/Login";
 import Journal from "./pages/Journal";
 import Chat from "./pages/Chat";
+import Report from "./pages/Report";
 
 function App() {
   return (
@@ -12,9 +13,11 @@ function App() {
       <Link to="/login" style={{marginRight: "12px"}}>Login</Link>
       <Link to="/journal" style={{marginRight: "12px"}}>Journal</Link>
       <Link to="/chat">Chat</Link>
+      <Link to="/report" style={{ marginRight: "12px" }}>Report</Link>
     </nav>
 
     <Routes>
+      <Route path="/report" element={<Report />} />
       <Route path="/" element={<Dashboard />} />
       <Route path="/login" element={<Login />} />
       <Route path="/journal" element={<Journal />} />

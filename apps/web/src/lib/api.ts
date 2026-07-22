@@ -55,4 +55,6 @@ export const api = {
 
   createMood: (moodEmoji: string, note: string) =>
     apiFetch("/moods", { method: "POST", body: JSON.stringify({ moodEmoji, note }) }),
+  getWeeklyReport: () => apiFetch("/reports/weekly"),
 };
+
