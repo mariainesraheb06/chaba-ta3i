@@ -13,6 +13,7 @@ interface WeeklyReport {
   overallGlowScore: number;
   totalCheckIns: number;
   moodCount: number;
+  glowLevel: { level: number; name: string };
 }
 
 function Report() {
@@ -44,6 +45,9 @@ function Report() {
       <div className="text-center mb-6">
         <div className="text-5xl font-bold text-pink-600">{report.overallGlowScore}</div>
         <p className="text-gray-500">Overall Glow Score</p>
+        <p className="text-pink-500 font-medium mt-1">
+          Level {report.glowLevel.level} · {report.glowLevel.name}
+        </p>
       </div>
 
       <div className="mb-4">
