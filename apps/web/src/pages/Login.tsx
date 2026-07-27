@@ -28,7 +28,7 @@ function Login() {
         const result = await api.login(email, password);
         setAuth(result.token, result.user.email);
       }
-      navigate("/"); // go to Dashboard after successful auth
+      navigate("/dashboard"); // go to Dashboard after successful auth
     } catch (err) {
       setError(err instanceof Error ? err.message : "Something went wrong");
     }

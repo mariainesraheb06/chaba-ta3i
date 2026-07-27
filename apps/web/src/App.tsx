@@ -1,5 +1,6 @@
 // apps/web/src/App.tsx
 import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
+import Landing from "./pages/Landing";
 import Dashboard from "./pages/Dashboard";
 import Login from "./pages/Login";
 import Journal from "./pages/Journal";
@@ -10,7 +11,8 @@ function App() {
   return (
     <BrowserRouter>
       <nav style={{ marginBottom: "16px" }}>
-        <Link to="/" style={{ marginRight: "12px" }}>Dashboard</Link>
+        <Link to="/" style={{ marginRight: "12px" }}>Home</Link>
+        <Link to="/dashboard" style={{ marginRight: "12px" }}>Dashboard</Link>
         <Link to="/login" style={{ marginRight: "12px" }}>Login</Link>
         <Link to="/journal" style={{ marginRight: "12px" }}>Journal</Link>
         <Link to="/chat" style={{ marginRight: "12px" }}>Chat</Link>
@@ -18,7 +20,8 @@ function App() {
       </nav>
 
       <Routes>
-        <Route path="/" element={<Dashboard />} />
+        <Route path="/" element={<Landing />} />
+        <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/login" element={<Login />} />
         <Route path="/journal" element={<Journal />} />
         <Route path="/chat" element={<Chat />} />
