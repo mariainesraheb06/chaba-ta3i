@@ -8,6 +8,9 @@ import { api } from "../lib/api";
 import GlassCard from "../components/GlassCard";
 import Skeleton from "../components/Skeleton";
 import SlideUp from "../components/SlideUp";
+import DailyQuoteWidget from "../components/DailyQuoteWidget";
+import StreakWidget from "../components/StreakWidget";
+import XPWidget from "../components/XPWidget";
 
 function Dashboard() {
   const habits = useHabitsStore((state) => state.habits);
@@ -47,6 +50,12 @@ function Dashboard() {
           Chaba Ta3i 🌸
         </h1>
         <p className="text-gray-500 text-center mb-6">Your glow-up journey starts here.</p>
+
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
+          <DailyQuoteWidget />
+          <StreakWidget streak={3} />
+          <XPWidget xp={45} level={2} />
+        </div>
 
         <GlowMeter score={65} />
 
