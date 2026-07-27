@@ -19,6 +19,7 @@ function Dashboard() {
 
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [stats, setStats] = useState({ xp: 0, level: 1, currentStreak: 0 });
 
   useEffect(() => {
     async function fetchHabits() {
@@ -32,6 +33,18 @@ function Dashboard() {
       }
     }
     fetchHabits();
+  }, []);
+
+  useEffect(() => {
+    async function fetchStats() {
+      try {
+        const data = await api.getMe();
+        setStats(data);
+      } catch (err) {
+        console.log("Failed to fetch stats:", err);
+      }
+    }
+    fetchStats();
   }, []);
 
   async function handleAddHabit(name: string, pillar: string) {
@@ -53,8 +66,8 @@ function Dashboard() {
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
           <DailyQuoteWidget />
-          <StreakWidget streak={3} />
-          <XPWidget xp={45} level={2} />
+          <StreakWidget streak={stats.currentStreak} />
+          <XPWidget xp={stats.xp} level={stats.level} />
         </div>
 
         <GlowMeter score={65} />

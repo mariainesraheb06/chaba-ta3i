@@ -32,16 +32,18 @@ async function apiFetch(path: string, options: RequestInit = {}) {
 }
 
 export const api = {
-    getChatHistory: () => apiFetch("/chat/history"),
+  getChatHistory: () => apiFetch("/chat/history"),
 
   sendChatMessage: (message: string) =>
     apiFetch("/chat", { method: "POST", body: JSON.stringify({ message }) }),
-  
+
   signup: (email: string, password: string, name: string) =>
     apiFetch("/auth/signup", { method: "POST", body: JSON.stringify({ email, password, name }) }),
 
   login: (email: string, password: string) =>
     apiFetch("/auth/login", { method: "POST", body: JSON.stringify({ email, password }) }),
+
+  getMe: () => apiFetch("/auth/me"),
 
   getHabits: () => apiFetch("/habits"),
 
@@ -55,6 +57,6 @@ export const api = {
 
   createMood: (moodEmoji: string, note: string) =>
     apiFetch("/moods", { method: "POST", body: JSON.stringify({ moodEmoji, note }) }),
+
   getWeeklyReport: () => apiFetch("/reports/weekly"),
 };
-
