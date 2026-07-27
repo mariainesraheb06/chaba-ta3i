@@ -8,6 +8,7 @@ import checkinRoutes from "./routes/checkins.routes.js";
 import moodRoutes from "./routes/moods.routes.js";
 import { requireAuth, type AuthRequest } from "./middleware/auth.middleware.js";
 import chatRoutes from "./routes/chat.routes.js";
+import reportRoutes from "./routes/reports.routes.js";
 
 const app = express();
 const PORT = 3000;
@@ -35,3 +36,6 @@ app.listen(PORT, () => {
 
 // add alongside your other app.use lines:
 app.use("/chat", chatRoutes);
+
+// add alongside your other app.use lines:
+app.use("/reports", reportRoutes);

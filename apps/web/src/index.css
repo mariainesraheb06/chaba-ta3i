@@ -1,1 +1,19 @@
-@import 'tailwindcss'
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-petal-100: #FFC1CC;
+  --color-petal-200: #FFB0CF;
+  --color-petal-400: #F98AB7;
+  --color-petal-600: #F95A9C;
+  --color-petal-900: #FF1A5D;
+
+  --font-display: "Playfair Display", serif;
+  --font-body: "Poppins", sans-serif;
+}
+
+body {
+  font-family: var(--font-body);
+  min-height: 100vh;
+  background: linear-gradient(180deg, #FFF5F7 0%, #FFE4EC 50%, #FFD6E5 100%);
+}

@@ -40,7 +40,9 @@ function Dashboard() {
 
   return (
     <div className="max-w-xl mx-auto p-6">
-      <h1 className="text-3xl font-bold text-pink-600 text-center">Chaba Ta3i 🌸</h1>
+      <h1 className="text-3xl font-bold font-display bg-linear-to-r from-petal-200 to-petal-900 bg-clip-text text-transparent text-center">
+  Chaba Ta3i 🌸
+</h1>
       <p className="text-gray-500 text-center mb-6">Your glow-up journey starts here.</p>
 
       <GlowMeter score={65} />
