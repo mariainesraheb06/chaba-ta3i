@@ -7,6 +7,7 @@ import { useHabitsStore } from "../store/useHabitsStore";
 import { api } from "../lib/api";
 import GlassCard from "../components/GlassCard";
 import Skeleton from "../components/Skeleton";
+import SlideUp from "../components/SlideUp";
 
 function Dashboard() {
   const habits = useHabitsStore((state) => state.habits);
@@ -40,26 +41,28 @@ function Dashboard() {
   }
 
   return (
-    <GlassCard className="max-w-xl mx-auto mt-8 p-6">
-      <h1 className="text-3xl font-bold font-display bg-linear-to-r from-petal-200 to-petal-900 bg-clip-text text-transparent text-center">
-        Chaba Ta3i 🌸
-      </h1>
-      <p className="text-gray-500 text-center mb-6">Your glow-up journey starts here.</p>
+    <SlideUp>
+      <GlassCard className="max-w-xl mx-auto mt-8 p-6">
+        <h1 className="text-3xl font-bold font-display bg-linear-to-r from-petal-200 to-petal-900 bg-clip-text text-transparent text-center">
+          Chaba Ta3i 🌸
+        </h1>
+        <p className="text-gray-500 text-center mb-6">Your glow-up journey starts here.</p>
 
-      <GlowMeter score={65} />
+        <GlowMeter score={65} />
 
-      <AddHabitForm onAdd={handleAddHabit} />
+        <AddHabitForm onAdd={handleAddHabit} />
 
-      {error && <p className="text-red-500 mb-3">{error}</p>}
+        {error && <p className="text-red-500 mb-3">{error}</p>}
 
-      {loading ? (
-        <Skeleton className="h-20 w-full mb-2" />
-      ) : (
-        habits.map((habit) => (
-          <HabitCard key={habit.id} name={habit.name} pillar={habit.pillar} />
-        ))
-      )}
-    </GlassCard>
+        {loading ? (
+          <Skeleton className="h-20 w-full mb-2" />
+        ) : (
+          habits.map((habit) => (
+            <HabitCard key={habit.id} name={habit.name} pillar={habit.pillar} />
+          ))
+        )}
+      </GlassCard>
+    </SlideUp>
   );
 }
 
