@@ -5,6 +5,8 @@ import AddHabitForm from "../components/AddHabitForm";
 import GlowMeter from "../components/GlowMeter";
 import { useHabitsStore } from "../store/useHabitsStore";
 import { api } from "../lib/api";
+import GlassCard from "../components/GlassCard";
+import Skeleton from "../components/Skeleton";
 
 function Dashboard() {
   const habits = useHabitsStore((state) => state.habits);
@@ -17,7 +19,6 @@ function Dashboard() {
   useEffect(() => {
     async function fetchHabits() {
       try {
-        // Real backend call now, instead of json-server.
         const data = await api.getHabits();
         setHabits(data);
       } catch (err) {
@@ -39,10 +40,10 @@ function Dashboard() {
   }
 
   return (
-    <div className="max-w-xl mx-auto p-6">
+    <GlassCard className="max-w-xl mx-auto mt-8 p-6">
       <h1 className="text-3xl font-bold font-display bg-linear-to-r from-petal-200 to-petal-900 bg-clip-text text-transparent text-center">
-  Chaba Ta3i 🌸
-</h1>
+        Chaba Ta3i 🌸
+      </h1>
       <p className="text-gray-500 text-center mb-6">Your glow-up journey starts here.</p>
 
       <GlowMeter score={65} />
@@ -52,13 +53,13 @@ function Dashboard() {
       {error && <p className="text-red-500 mb-3">{error}</p>}
 
       {loading ? (
-        <p className="text-gray-400">Loading habits...</p>
+        <Skeleton className="h-20 w-full mb-2" />
       ) : (
         habits.map((habit) => (
           <HabitCard key={habit.id} name={habit.name} pillar={habit.pillar} />
         ))
       )}
-    </div>
+    </GlassCard>
   );
 }
 
