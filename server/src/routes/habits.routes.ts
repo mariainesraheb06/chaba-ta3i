@@ -2,6 +2,8 @@
 import { Router } from "express";
 import { prisma } from "../lib/prisma.js";
 import { requireAuth, type AuthRequest } from "../middleware/auth.middleware.js";
+import { checkFirstHabit } from "../services/achievements.service.js";
+
 
 const router = Router();
 
@@ -38,6 +40,7 @@ router.post("/", requireAuth, async (req: AuthRequest, res) => {
         userId: req.userId!,
       },
     });
+    await checkFirstHabit(req.userId!);
 
     res.status(201).json(habit);
   } catch (error) {

@@ -66,3 +66,13 @@ export type Mood = Prisma.MoodModel
  * 
  */
 export type ChatMessage = Prisma.ChatMessageModel
+/**
+ * Model Achievement
+ * 
+ */
+export type Achievement = Prisma.AchievementModel
+/**
+ * Model UserAchievement
+ * 
+ */
+export type UserAchievement = Prisma.UserAchievementModel

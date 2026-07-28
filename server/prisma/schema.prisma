@@ -19,9 +19,17 @@ model User {
   name         String
   createdAt    DateTime @default(now())
 
+  xp             Int      @default(0)
+  level          Int      @default(1)
+  currentStreak  Int      @default(0)
+  longestStreak  Int      @default(0)
+  lastCheckInDate DateTime?
+
   habits       Habit[]
   moods        Mood[]
   chatMessages ChatMessage[]
+
+  userAchievements UserAchievement[]
 }
 
 model Habit {
@@ -64,4 +72,27 @@ model ChatMessage {
 
   userId    String
   user      User     @relation(fields: [userId], references: [id])
+}
+
+
+model Achievement {
+  id          String   @id @default(uuid())
+  key         String   @unique // e.g. "first_journal_entry", "streak_7", "level_5"
+  name        String
+  description String
+  emoji       String
+
+  userAchievements UserAchievement[]
+}
+
+model UserAchievement {
+  id            String      @id @default(uuid())
+  userId        String
+  achievementId String
+  unlockedAt    DateTime    @default(now())
+
+  user        User        @relation(fields: [userId], references: [id])
+  achievement Achievement @relation(fields: [achievementId], references: [id])
+
+  @@unique([userId, achievementId]) // a user can only unlock each achievement once
 }

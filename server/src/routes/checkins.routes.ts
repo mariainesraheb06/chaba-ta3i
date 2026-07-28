@@ -2,10 +2,10 @@
 import { Router } from "express";
 import { prisma } from "../lib/prisma.js";
 import { requireAuth, type AuthRequest } from "../middleware/auth.middleware.js";
+import { awardCheckInXP } from "../services/gamification.service.js";
 
 const router = Router();
 
-// POST /checkins — mark a habit done (or not) for a given date.
 router.post("/", requireAuth, async (req: AuthRequest, res) => {
   try {
     const { habitId, date, completed } = req.body;
@@ -14,7 +14,6 @@ router.post("/", requireAuth, async (req: AuthRequest, res) => {
       return res.status(400).json({ error: "habitId and date are required" });
     }
 
-    // Confirm the habit actually belongs to this user before allowing a check-in on it.
     const habit = await prisma.habit.findUnique({ where: { id: habitId } });
     if (!habit || habit.userId !== req.userId) {
       return res.status(404).json({ error: "Habit not found" });
@@ -28,6 +27,10 @@ router.post("/", requireAuth, async (req: AuthRequest, res) => {
       },
     });
 
+    if (completed ?? true) {
+      await awardCheckInXP(req.userId!);
+    }
+
     res.status(201).json(checkIn);
   } catch (error) {
     console.log("Create check-in error:", error);
@@ -35,7 +38,6 @@ router.post("/", requireAuth, async (req: AuthRequest, res) => {
   }
 });
 
-// GET /checkins?habitId=xxx — get all check-ins for one habit.
 router.get("/", requireAuth, async (req: AuthRequest, res) => {
   try {
     const habitId = req.query.habitId as string;
