@@ -6,6 +6,7 @@ import Login from "./pages/Login";
 import Journal from "./pages/Journal";
 import Chat from "./pages/Chat";
 import Report from "./pages/Report";
+import TestUpload from "./pages/TestUpload";
 
 function App() {
   return (
@@ -16,7 +17,8 @@ function App() {
         <Link to="/login" style={{ marginRight: "12px" }}>Login</Link>
         <Link to="/journal" style={{ marginRight: "12px" }}>Journal</Link>
         <Link to="/chat" style={{ marginRight: "12px" }}>Chat</Link>
-        <Link to="/report">Report</Link>
+        <Link to="/report" style={{ marginRight: "12px" }}>Report</Link>
+        <Link to="/test-upload">Test Upload</Link>
       </nav>
 
       <Routes>
@@ -26,6 +28,7 @@ function App() {
         <Route path="/journal" element={<Journal />} />
         <Route path="/chat" element={<Chat />} />
         <Route path="/report" element={<Report />} />
+        <Route path="/test-upload" element={<TestUpload />} />
       </Routes>
     </BrowserRouter>
   );

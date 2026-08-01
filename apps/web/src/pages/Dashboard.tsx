@@ -63,15 +63,12 @@ function Dashboard() {
     try {
       const prevLevel = stats.level;
 
-      // Snapshot achievements BEFORE, so we can detect what's new after.
       const beforeAchievements = await api.getAchievements();
       const beforeKeys = new Set(beforeAchievements.map((a: any) => a.achievement.key));
 
-      // Refresh real stats from the backend.
       const freshStats = await api.getMe();
       setStats(freshStats);
 
-      // Celebrate a level-up with confetti.
       if (freshStats.level > prevLevel) {
         confetti({
           particleCount: 150,
@@ -81,7 +78,6 @@ function Dashboard() {
         });
       }
 
-      // Check for a newly unlocked achievement.
       const afterAchievements = await api.getAchievements();
       const newOne = afterAchievements.find((a: any) => !beforeKeys.has(a.achievement.key));
       if (newOne) {
