@@ -32,6 +32,9 @@ async function apiFetch(path: string, options: RequestInit = {}) {
 }
 
 export const api = {
+
+  getAchievements: () => apiFetch("/auth/achievements"),
+  
   getChatHistory: () => apiFetch("/chat/history"),
 
   sendChatMessage: (message: string) =>
@@ -60,3 +63,4 @@ export const api = {
 
   getWeeklyReport: () => apiFetch("/reports/weekly"),
 };
+

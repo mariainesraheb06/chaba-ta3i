@@ -11,6 +11,8 @@ import SlideUp from "../components/SlideUp";
 import DailyQuoteWidget from "../components/DailyQuoteWidget";
 import StreakWidget from "../components/StreakWidget";
 import XPWidget from "../components/XPWidget";
+import confetti from "canvas-confetti";
+import AchievementToast from "../components/AchievementToast";
 
 function Dashboard() {
   const habits = useHabitsStore((state) => state.habits);
@@ -20,6 +22,7 @@ function Dashboard() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [stats, setStats] = useState({ xp: 0, level: 1, currentStreak: 0 });
+  const [newAchievement, setNewAchievement] = useState<{ name: string; description: string; emoji: string } | null>(null);
 
   useEffect(() => {
     async function fetchHabits() {
@@ -56,8 +59,43 @@ function Dashboard() {
     }
   }
 
+  async function handleCheckIn() {
+    try {
+      const prevLevel = stats.level;
+
+      // Snapshot achievements BEFORE, so we can detect what's new after.
+      const beforeAchievements = await api.getAchievements();
+      const beforeKeys = new Set(beforeAchievements.map((a: any) => a.achievement.key));
+
+      // Refresh real stats from the backend.
+      const freshStats = await api.getMe();
+      setStats(freshStats);
+
+      // Celebrate a level-up with confetti.
+      if (freshStats.level > prevLevel) {
+        confetti({
+          particleCount: 150,
+          spread: 70,
+          origin: { y: 0.6 },
+          colors: ["#FFC1CC", "#F98AB7", "#F95A9C", "#FF1A5D"],
+        });
+      }
+
+      // Check for a newly unlocked achievement.
+      const afterAchievements = await api.getAchievements();
+      const newOne = afterAchievements.find((a: any) => !beforeKeys.has(a.achievement.key));
+      if (newOne) {
+        setNewAchievement(newOne.achievement);
+      }
+    } catch (err) {
+      console.log("Failed to refresh stats:", err);
+    }
+  }
+
   return (
     <SlideUp>
+      <AchievementToast achievement={newAchievement} onDismiss={() => setNewAchievement(null)} />
+
       <GlassCard className="max-w-xl mx-auto mt-8 p-6">
         <h1 className="text-3xl font-bold font-display bg-linear-to-r from-petal-200 to-petal-900 bg-clip-text text-transparent text-center">
           Chaba Ta3i 🌸
@@ -80,7 +118,13 @@ function Dashboard() {
           <Skeleton className="h-20 w-full mb-2" />
         ) : (
           habits.map((habit) => (
-            <HabitCard key={habit.id} name={habit.name} pillar={habit.pillar} />
+            <HabitCard
+              key={habit.id}
+              id={habit.id}
+              name={habit.name}
+              pillar={habit.pillar}
+              onCheckIn={handleCheckIn}
+            />
           ))
         )}
       </GlassCard>
