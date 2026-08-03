@@ -10,7 +10,7 @@ const router = Router();
 // POST /moods — create a journal/mood entry for the logged-in user.
 router.post("/", requireAuth, async (req: AuthRequest, res) => {
   try {
-    const { moodEmoji, note } = req.body;
+    const { moodEmoji, note, images, emotions, tags } = req.body;
 
     if (!moodEmoji || !note) {
       return res.status(400).json({ error: "moodEmoji and note are required" });
@@ -20,6 +20,9 @@ router.post("/", requireAuth, async (req: AuthRequest, res) => {
       data: {
         moodEmoji,
         note,
+        images: images || [],
+        emotions: emotions || [],
+        tags: tags || [],
         userId: req.userId!,
       },
     });

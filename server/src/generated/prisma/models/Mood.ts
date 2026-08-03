@@ -45,6 +45,9 @@ export type MoodCountAggregateOutputType = {
   moodEmoji: number
   note: number
   date: number
+  images: number
+  emotions: number
+  tags: number
   userId: number
   _all: number
 }
@@ -71,6 +74,9 @@ export type MoodCountAggregateInputType = {
   moodEmoji?: true
   note?: true
   date?: true
+  images?: true
+  emotions?: true
+  tags?: true
   userId?: true
   _all?: true
 }
@@ -152,6 +158,9 @@ export type MoodGroupByOutputType = {
   moodEmoji: string
   note: string
   date: Date
+  images: string[]
+  emotions: string[]
+  tags: string[]
   userId: string
   _count: MoodCountAggregateOutputType | null
   _min: MoodMinAggregateOutputType | null
@@ -181,6 +190,9 @@ export type MoodWhereInput = {
   moodEmoji?: Prisma.StringFilter<"Mood"> | string
   note?: Prisma.StringFilter<"Mood"> | string
   date?: Prisma.DateTimeFilter<"Mood"> | Date | string
+  images?: Prisma.StringNullableListFilter<"Mood">
+  emotions?: Prisma.StringNullableListFilter<"Mood">
+  tags?: Prisma.StringNullableListFilter<"Mood">
   userId?: Prisma.StringFilter<"Mood"> | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
 }
@@ -190,6 +202,9 @@ export type MoodOrderByWithRelationInput = {
   moodEmoji?: Prisma.SortOrder
   note?: Prisma.SortOrder
   date?: Prisma.SortOrder
+  images?: Prisma.SortOrder
+  emotions?: Prisma.SortOrder
+  tags?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
 }
@@ -202,6 +217,9 @@ export type MoodWhereUniqueInput = Prisma.AtLeast<{
   moodEmoji?: Prisma.StringFilter<"Mood"> | string
   note?: Prisma.StringFilter<"Mood"> | string
   date?: Prisma.DateTimeFilter<"Mood"> | Date | string
+  images?: Prisma.StringNullableListFilter<"Mood">
+  emotions?: Prisma.StringNullableListFilter<"Mood">
+  tags?: Prisma.StringNullableListFilter<"Mood">
   userId?: Prisma.StringFilter<"Mood"> | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
 }, "id">
@@ -211,6 +229,9 @@ export type MoodOrderByWithAggregationInput = {
   moodEmoji?: Prisma.SortOrder
   note?: Prisma.SortOrder
   date?: Prisma.SortOrder
+  images?: Prisma.SortOrder
+  emotions?: Prisma.SortOrder
+  tags?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   _count?: Prisma.MoodCountOrderByAggregateInput
   _max?: Prisma.MoodMaxOrderByAggregateInput
@@ -225,6 +246,9 @@ export type MoodScalarWhereWithAggregatesInput = {
   moodEmoji?: Prisma.StringWithAggregatesFilter<"Mood"> | string
   note?: Prisma.StringWithAggregatesFilter<"Mood"> | string
   date?: Prisma.DateTimeWithAggregatesFilter<"Mood"> | Date | string
+  images?: Prisma.StringNullableListFilter<"Mood">
+  emotions?: Prisma.StringNullableListFilter<"Mood">
+  tags?: Prisma.StringNullableListFilter<"Mood">
   userId?: Prisma.StringWithAggregatesFilter<"Mood"> | string
 }
 
@@ -233,6 +257,9 @@ export type MoodCreateInput = {
   moodEmoji: string
   note: string
   date?: Date | string
+  images?: Prisma.MoodCreateimagesInput | string[]
+  emotions?: Prisma.MoodCreateemotionsInput | string[]
+  tags?: Prisma.MoodCreatetagsInput | string[]
   user: Prisma.UserCreateNestedOneWithoutMoodsInput
 }
 
@@ -241,6 +268,9 @@ export type MoodUncheckedCreateInput = {
   moodEmoji: string
   note: string
   date?: Date | string
+  images?: Prisma.MoodCreateimagesInput | string[]
+  emotions?: Prisma.MoodCreateemotionsInput | string[]
+  tags?: Prisma.MoodCreatetagsInput | string[]
   userId: string
 }
 
@@ -249,6 +279,9 @@ export type MoodUpdateInput = {
   moodEmoji?: Prisma.StringFieldUpdateOperationsInput | string
   note?: Prisma.StringFieldUpdateOperationsInput | string
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  images?: Prisma.MoodUpdateimagesInput | string[]
+  emotions?: Prisma.MoodUpdateemotionsInput | string[]
+  tags?: Prisma.MoodUpdatetagsInput | string[]
   user?: Prisma.UserUpdateOneRequiredWithoutMoodsNestedInput
 }
 
@@ -257,6 +290,9 @@ export type MoodUncheckedUpdateInput = {
   moodEmoji?: Prisma.StringFieldUpdateOperationsInput | string
   note?: Prisma.StringFieldUpdateOperationsInput | string
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  images?: Prisma.MoodUpdateimagesInput | string[]
+  emotions?: Prisma.MoodUpdateemotionsInput | string[]
+  tags?: Prisma.MoodUpdatetagsInput | string[]
   userId?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
@@ -265,6 +301,9 @@ export type MoodCreateManyInput = {
   moodEmoji: string
   note: string
   date?: Date | string
+  images?: Prisma.MoodCreateimagesInput | string[]
+  emotions?: Prisma.MoodCreateemotionsInput | string[]
+  tags?: Prisma.MoodCreatetagsInput | string[]
   userId: string
 }
 
@@ -273,6 +312,9 @@ export type MoodUpdateManyMutationInput = {
   moodEmoji?: Prisma.StringFieldUpdateOperationsInput | string
   note?: Prisma.StringFieldUpdateOperationsInput | string
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  images?: Prisma.MoodUpdateimagesInput | string[]
+  emotions?: Prisma.MoodUpdateemotionsInput | string[]
+  tags?: Prisma.MoodUpdatetagsInput | string[]
 }
 
 export type MoodUncheckedUpdateManyInput = {
@@ -280,6 +322,9 @@ export type MoodUncheckedUpdateManyInput = {
   moodEmoji?: Prisma.StringFieldUpdateOperationsInput | string
   note?: Prisma.StringFieldUpdateOperationsInput | string
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  images?: Prisma.MoodUpdateimagesInput | string[]
+  emotions?: Prisma.MoodUpdateemotionsInput | string[]
+  tags?: Prisma.MoodUpdatetagsInput | string[]
   userId?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
@@ -293,11 +338,22 @@ export type MoodOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
+export type StringNullableListFilter<$PrismaModel = never> = {
+  equals?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel> | null
+  has?: string | Prisma.StringFieldRefInput<$PrismaModel> | null
+  hasEvery?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
+  hasSome?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
+  isEmpty?: boolean
+}
+
 export type MoodCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   moodEmoji?: Prisma.SortOrder
   note?: Prisma.SortOrder
   date?: Prisma.SortOrder
+  images?: Prisma.SortOrder
+  emotions?: Prisma.SortOrder
+  tags?: Prisma.SortOrder
   userId?: Prisma.SortOrder
 }
 
@@ -359,11 +415,41 @@ export type MoodUncheckedUpdateManyWithoutUserNestedInput = {
   deleteMany?: Prisma.MoodScalarWhereInput | Prisma.MoodScalarWhereInput[]
 }
 
+export type MoodCreateimagesInput = {
+  set: string[]
+}
+
+export type MoodCreateemotionsInput = {
+  set: string[]
+}
+
+export type MoodCreatetagsInput = {
+  set: string[]
+}
+
+export type MoodUpdateimagesInput = {
+  set?: string[]
+  push?: string | string[]
+}
+
+export type MoodUpdateemotionsInput = {
+  set?: string[]
+  push?: string | string[]
+}
+
+export type MoodUpdatetagsInput = {
+  set?: string[]
+  push?: string | string[]
+}
+
 export type MoodCreateWithoutUserInput = {
   id?: string
   moodEmoji: string
   note: string
   date?: Date | string
+  images?: Prisma.MoodCreateimagesInput | string[]
+  emotions?: Prisma.MoodCreateemotionsInput | string[]
+  tags?: Prisma.MoodCreatetagsInput | string[]
 }
 
 export type MoodUncheckedCreateWithoutUserInput = {
@@ -371,6 +457,9 @@ export type MoodUncheckedCreateWithoutUserInput = {
   moodEmoji: string
   note: string
   date?: Date | string
+  images?: Prisma.MoodCreateimagesInput | string[]
+  emotions?: Prisma.MoodCreateemotionsInput | string[]
+  tags?: Prisma.MoodCreatetagsInput | string[]
 }
 
 export type MoodCreateOrConnectWithoutUserInput = {
@@ -407,6 +496,9 @@ export type MoodScalarWhereInput = {
   moodEmoji?: Prisma.StringFilter<"Mood"> | string
   note?: Prisma.StringFilter<"Mood"> | string
   date?: Prisma.DateTimeFilter<"Mood"> | Date | string
+  images?: Prisma.StringNullableListFilter<"Mood">
+  emotions?: Prisma.StringNullableListFilter<"Mood">
+  tags?: Prisma.StringNullableListFilter<"Mood">
   userId?: Prisma.StringFilter<"Mood"> | string
 }
 
@@ -415,6 +507,9 @@ export type MoodCreateManyUserInput = {
   moodEmoji: string
   note: string
   date?: Date | string
+  images?: Prisma.MoodCreateimagesInput | string[]
+  emotions?: Prisma.MoodCreateemotionsInput | string[]
+  tags?: Prisma.MoodCreatetagsInput | string[]
 }
 
 export type MoodUpdateWithoutUserInput = {
@@ -422,6 +517,9 @@ export type MoodUpdateWithoutUserInput = {
   moodEmoji?: Prisma.StringFieldUpdateOperationsInput | string
   note?: Prisma.StringFieldUpdateOperationsInput | string
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  images?: Prisma.MoodUpdateimagesInput | string[]
+  emotions?: Prisma.MoodUpdateemotionsInput | string[]
+  tags?: Prisma.MoodUpdatetagsInput | string[]
 }
 
 export type MoodUncheckedUpdateWithoutUserInput = {
@@ -429,6 +527,9 @@ export type MoodUncheckedUpdateWithoutUserInput = {
   moodEmoji?: Prisma.StringFieldUpdateOperationsInput | string
   note?: Prisma.StringFieldUpdateOperationsInput | string
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  images?: Prisma.MoodUpdateimagesInput | string[]
+  emotions?: Prisma.MoodUpdateemotionsInput | string[]
+  tags?: Prisma.MoodUpdatetagsInput | string[]
 }
 
 export type MoodUncheckedUpdateManyWithoutUserInput = {
@@ -436,6 +537,9 @@ export type MoodUncheckedUpdateManyWithoutUserInput = {
   moodEmoji?: Prisma.StringFieldUpdateOperationsInput | string
   note?: Prisma.StringFieldUpdateOperationsInput | string
   date?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  images?: Prisma.MoodUpdateimagesInput | string[]
+  emotions?: Prisma.MoodUpdateemotionsInput | string[]
+  tags?: Prisma.MoodUpdatetagsInput | string[]
 }
 
 
@@ -445,6 +549,9 @@ export type MoodSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   moodEmoji?: boolean
   note?: boolean
   date?: boolean
+  images?: boolean
+  emotions?: boolean
+  tags?: boolean
   userId?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["mood"]>
@@ -454,6 +561,9 @@ export type MoodSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   moodEmoji?: boolean
   note?: boolean
   date?: boolean
+  images?: boolean
+  emotions?: boolean
+  tags?: boolean
   userId?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["mood"]>
@@ -463,6 +573,9 @@ export type MoodSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   moodEmoji?: boolean
   note?: boolean
   date?: boolean
+  images?: boolean
+  emotions?: boolean
+  tags?: boolean
   userId?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["mood"]>
@@ -472,10 +585,13 @@ export type MoodSelectScalar = {
   moodEmoji?: boolean
   note?: boolean
   date?: boolean
+  images?: boolean
+  emotions?: boolean
+  tags?: boolean
   userId?: boolean
 }
 
-export type MoodOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "moodEmoji" | "note" | "date" | "userId", ExtArgs["result"]["mood"]>
+export type MoodOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "moodEmoji" | "note" | "date" | "images" | "emotions" | "tags" | "userId", ExtArgs["result"]["mood"]>
 export type MoodInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }
@@ -496,6 +612,9 @@ export type $MoodPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     moodEmoji: string
     note: string
     date: Date
+    images: string[]
+    emotions: string[]
+    tags: string[]
     userId: string
   }, ExtArgs["result"]["mood"]>
   composites: {}
@@ -925,6 +1044,9 @@ export interface MoodFieldRefs {
   readonly moodEmoji: Prisma.FieldRef<"Mood", 'String'>
   readonly note: Prisma.FieldRef<"Mood", 'String'>
   readonly date: Prisma.FieldRef<"Mood", 'DateTime'>
+  readonly images: Prisma.FieldRef<"Mood", 'String[]'>
+  readonly emotions: Prisma.FieldRef<"Mood", 'String[]'>
+  readonly tags: Prisma.FieldRef<"Mood", 'String[]'>
   readonly userId: Prisma.FieldRef<"Mood", 'String'>
 }
     

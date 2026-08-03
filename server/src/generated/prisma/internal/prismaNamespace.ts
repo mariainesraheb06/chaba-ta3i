@@ -1010,6 +1010,9 @@ export const MoodScalarFieldEnum = {
   moodEmoji: 'moodEmoji',
   note: 'note',
   date: 'date',
+  images: 'images',
+  emotions: 'emotions',
+  tags: 'tags',
   userId: 'userId'
 } as const
 

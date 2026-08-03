@@ -60,6 +60,10 @@ model Mood {
   note      String
   date      DateTime @default(now())
 
+  images    String[] @default([])
+  emotions  String[] @default([])
+  tags      String[] @default([])
+
   userId    String
   user      User     @relation(fields: [userId], references: [id])
 }
