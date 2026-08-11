@@ -46,6 +46,8 @@ export type UserMinAggregateOutputType = {
   passwordHash: string | null
   name: string | null
   createdAt: Date | null
+  avatarUrl: string | null
+  coverUrl: string | null
   xp: number | null
   level: number | null
   currentStreak: number | null
@@ -59,6 +61,8 @@ export type UserMaxAggregateOutputType = {
   passwordHash: string | null
   name: string | null
   createdAt: Date | null
+  avatarUrl: string | null
+  coverUrl: string | null
   xp: number | null
   level: number | null
   currentStreak: number | null
@@ -72,6 +76,8 @@ export type UserCountAggregateOutputType = {
   passwordHash: number
   name: number
   createdAt: number
+  avatarUrl: number
+  coverUrl: number
   xp: number
   level: number
   currentStreak: number
@@ -101,6 +107,8 @@ export type UserMinAggregateInputType = {
   passwordHash?: true
   name?: true
   createdAt?: true
+  avatarUrl?: true
+  coverUrl?: true
   xp?: true
   level?: true
   currentStreak?: true
@@ -114,6 +122,8 @@ export type UserMaxAggregateInputType = {
   passwordHash?: true
   name?: true
   createdAt?: true
+  avatarUrl?: true
+  coverUrl?: true
   xp?: true
   level?: true
   currentStreak?: true
@@ -127,6 +137,8 @@ export type UserCountAggregateInputType = {
   passwordHash?: true
   name?: true
   createdAt?: true
+  avatarUrl?: true
+  coverUrl?: true
   xp?: true
   level?: true
   currentStreak?: true
@@ -227,6 +239,8 @@ export type UserGroupByOutputType = {
   passwordHash: string
   name: string
   createdAt: Date
+  avatarUrl: string | null
+  coverUrl: string | null
   xp: number
   level: number
   currentStreak: number
@@ -263,6 +277,8 @@ export type UserWhereInput = {
   passwordHash?: Prisma.StringFilter<"User"> | string
   name?: Prisma.StringFilter<"User"> | string
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
+  avatarUrl?: Prisma.StringNullableFilter<"User"> | string | null
+  coverUrl?: Prisma.StringNullableFilter<"User"> | string | null
   xp?: Prisma.IntFilter<"User"> | number
   level?: Prisma.IntFilter<"User"> | number
   currentStreak?: Prisma.IntFilter<"User"> | number
@@ -280,6 +296,8 @@ export type UserOrderByWithRelationInput = {
   passwordHash?: Prisma.SortOrder
   name?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  avatarUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  coverUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   xp?: Prisma.SortOrder
   level?: Prisma.SortOrder
   currentStreak?: Prisma.SortOrder
@@ -300,6 +318,8 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   passwordHash?: Prisma.StringFilter<"User"> | string
   name?: Prisma.StringFilter<"User"> | string
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
+  avatarUrl?: Prisma.StringNullableFilter<"User"> | string | null
+  coverUrl?: Prisma.StringNullableFilter<"User"> | string | null
   xp?: Prisma.IntFilter<"User"> | number
   level?: Prisma.IntFilter<"User"> | number
   currentStreak?: Prisma.IntFilter<"User"> | number
@@ -317,6 +337,8 @@ export type UserOrderByWithAggregationInput = {
   passwordHash?: Prisma.SortOrder
   name?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  avatarUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  coverUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   xp?: Prisma.SortOrder
   level?: Prisma.SortOrder
   currentStreak?: Prisma.SortOrder
@@ -338,6 +360,8 @@ export type UserScalarWhereWithAggregatesInput = {
   passwordHash?: Prisma.StringWithAggregatesFilter<"User"> | string
   name?: Prisma.StringWithAggregatesFilter<"User"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
+  avatarUrl?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
+  coverUrl?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   xp?: Prisma.IntWithAggregatesFilter<"User"> | number
   level?: Prisma.IntWithAggregatesFilter<"User"> | number
   currentStreak?: Prisma.IntWithAggregatesFilter<"User"> | number
@@ -351,6 +375,8 @@ export type UserCreateInput = {
   passwordHash: string
   name: string
   createdAt?: Date | string
+  avatarUrl?: string | null
+  coverUrl?: string | null
   xp?: number
   level?: number
   currentStreak?: number
@@ -368,6 +394,8 @@ export type UserUncheckedCreateInput = {
   passwordHash: string
   name: string
   createdAt?: Date | string
+  avatarUrl?: string | null
+  coverUrl?: string | null
   xp?: number
   level?: number
   currentStreak?: number
@@ -385,6 +413,8 @@ export type UserUpdateInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coverUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   xp?: Prisma.IntFieldUpdateOperationsInput | number
   level?: Prisma.IntFieldUpdateOperationsInput | number
   currentStreak?: Prisma.IntFieldUpdateOperationsInput | number
@@ -402,6 +432,8 @@ export type UserUncheckedUpdateInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coverUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   xp?: Prisma.IntFieldUpdateOperationsInput | number
   level?: Prisma.IntFieldUpdateOperationsInput | number
   currentStreak?: Prisma.IntFieldUpdateOperationsInput | number
@@ -419,6 +451,8 @@ export type UserCreateManyInput = {
   passwordHash: string
   name: string
   createdAt?: Date | string
+  avatarUrl?: string | null
+  coverUrl?: string | null
   xp?: number
   level?: number
   currentStreak?: number
@@ -432,6 +466,8 @@ export type UserUpdateManyMutationInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coverUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   xp?: Prisma.IntFieldUpdateOperationsInput | number
   level?: Prisma.IntFieldUpdateOperationsInput | number
   currentStreak?: Prisma.IntFieldUpdateOperationsInput | number
@@ -445,6 +481,8 @@ export type UserUncheckedUpdateManyInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coverUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   xp?: Prisma.IntFieldUpdateOperationsInput | number
   level?: Prisma.IntFieldUpdateOperationsInput | number
   currentStreak?: Prisma.IntFieldUpdateOperationsInput | number
@@ -458,6 +496,8 @@ export type UserCountOrderByAggregateInput = {
   passwordHash?: Prisma.SortOrder
   name?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  avatarUrl?: Prisma.SortOrder
+  coverUrl?: Prisma.SortOrder
   xp?: Prisma.SortOrder
   level?: Prisma.SortOrder
   currentStreak?: Prisma.SortOrder
@@ -478,6 +518,8 @@ export type UserMaxOrderByAggregateInput = {
   passwordHash?: Prisma.SortOrder
   name?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  avatarUrl?: Prisma.SortOrder
+  coverUrl?: Prisma.SortOrder
   xp?: Prisma.SortOrder
   level?: Prisma.SortOrder
   currentStreak?: Prisma.SortOrder
@@ -491,6 +533,8 @@ export type UserMinOrderByAggregateInput = {
   passwordHash?: Prisma.SortOrder
   name?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  avatarUrl?: Prisma.SortOrder
+  coverUrl?: Prisma.SortOrder
   xp?: Prisma.SortOrder
   level?: Prisma.SortOrder
   currentStreak?: Prisma.SortOrder
@@ -516,6 +560,10 @@ export type StringFieldUpdateOperationsInput = {
 
 export type DateTimeFieldUpdateOperationsInput = {
   set?: Date | string
+}
+
+export type NullableStringFieldUpdateOperationsInput = {
+  set?: string | null
 }
 
 export type IntFieldUpdateOperationsInput = {
@@ -592,6 +640,8 @@ export type UserCreateWithoutHabitsInput = {
   passwordHash: string
   name: string
   createdAt?: Date | string
+  avatarUrl?: string | null
+  coverUrl?: string | null
   xp?: number
   level?: number
   currentStreak?: number
@@ -608,6 +658,8 @@ export type UserUncheckedCreateWithoutHabitsInput = {
   passwordHash: string
   name: string
   createdAt?: Date | string
+  avatarUrl?: string | null
+  coverUrl?: string | null
   xp?: number
   level?: number
   currentStreak?: number
@@ -640,6 +692,8 @@ export type UserUpdateWithoutHabitsInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coverUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   xp?: Prisma.IntFieldUpdateOperationsInput | number
   level?: Prisma.IntFieldUpdateOperationsInput | number
   currentStreak?: Prisma.IntFieldUpdateOperationsInput | number
@@ -656,6 +710,8 @@ export type UserUncheckedUpdateWithoutHabitsInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coverUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   xp?: Prisma.IntFieldUpdateOperationsInput | number
   level?: Prisma.IntFieldUpdateOperationsInput | number
   currentStreak?: Prisma.IntFieldUpdateOperationsInput | number
@@ -672,6 +728,8 @@ export type UserCreateWithoutMoodsInput = {
   passwordHash: string
   name: string
   createdAt?: Date | string
+  avatarUrl?: string | null
+  coverUrl?: string | null
   xp?: number
   level?: number
   currentStreak?: number
@@ -688,6 +746,8 @@ export type UserUncheckedCreateWithoutMoodsInput = {
   passwordHash: string
   name: string
   createdAt?: Date | string
+  avatarUrl?: string | null
+  coverUrl?: string | null
   xp?: number
   level?: number
   currentStreak?: number
@@ -720,6 +780,8 @@ export type UserUpdateWithoutMoodsInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coverUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   xp?: Prisma.IntFieldUpdateOperationsInput | number
   level?: Prisma.IntFieldUpdateOperationsInput | number
   currentStreak?: Prisma.IntFieldUpdateOperationsInput | number
@@ -736,6 +798,8 @@ export type UserUncheckedUpdateWithoutMoodsInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coverUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   xp?: Prisma.IntFieldUpdateOperationsInput | number
   level?: Prisma.IntFieldUpdateOperationsInput | number
   currentStreak?: Prisma.IntFieldUpdateOperationsInput | number
@@ -752,6 +816,8 @@ export type UserCreateWithoutChatMessagesInput = {
   passwordHash: string
   name: string
   createdAt?: Date | string
+  avatarUrl?: string | null
+  coverUrl?: string | null
   xp?: number
   level?: number
   currentStreak?: number
@@ -768,6 +834,8 @@ export type UserUncheckedCreateWithoutChatMessagesInput = {
   passwordHash: string
   name: string
   createdAt?: Date | string
+  avatarUrl?: string | null
+  coverUrl?: string | null
   xp?: number
   level?: number
   currentStreak?: number
@@ -800,6 +868,8 @@ export type UserUpdateWithoutChatMessagesInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coverUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   xp?: Prisma.IntFieldUpdateOperationsInput | number
   level?: Prisma.IntFieldUpdateOperationsInput | number
   currentStreak?: Prisma.IntFieldUpdateOperationsInput | number
@@ -816,6 +886,8 @@ export type UserUncheckedUpdateWithoutChatMessagesInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coverUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   xp?: Prisma.IntFieldUpdateOperationsInput | number
   level?: Prisma.IntFieldUpdateOperationsInput | number
   currentStreak?: Prisma.IntFieldUpdateOperationsInput | number
@@ -832,6 +904,8 @@ export type UserCreateWithoutUserAchievementsInput = {
   passwordHash: string
   name: string
   createdAt?: Date | string
+  avatarUrl?: string | null
+  coverUrl?: string | null
   xp?: number
   level?: number
   currentStreak?: number
@@ -848,6 +922,8 @@ export type UserUncheckedCreateWithoutUserAchievementsInput = {
   passwordHash: string
   name: string
   createdAt?: Date | string
+  avatarUrl?: string | null
+  coverUrl?: string | null
   xp?: number
   level?: number
   currentStreak?: number
@@ -880,6 +956,8 @@ export type UserUpdateWithoutUserAchievementsInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coverUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   xp?: Prisma.IntFieldUpdateOperationsInput | number
   level?: Prisma.IntFieldUpdateOperationsInput | number
   currentStreak?: Prisma.IntFieldUpdateOperationsInput | number
@@ -896,6 +974,8 @@ export type UserUncheckedUpdateWithoutUserAchievementsInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  avatarUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  coverUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   xp?: Prisma.IntFieldUpdateOperationsInput | number
   level?: Prisma.IntFieldUpdateOperationsInput | number
   currentStreak?: Prisma.IntFieldUpdateOperationsInput | number
@@ -970,6 +1050,8 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   passwordHash?: boolean
   name?: boolean
   createdAt?: boolean
+  avatarUrl?: boolean
+  coverUrl?: boolean
   xp?: boolean
   level?: boolean
   currentStreak?: boolean
@@ -988,6 +1070,8 @@ export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   passwordHash?: boolean
   name?: boolean
   createdAt?: boolean
+  avatarUrl?: boolean
+  coverUrl?: boolean
   xp?: boolean
   level?: boolean
   currentStreak?: boolean
@@ -1001,6 +1085,8 @@ export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   passwordHash?: boolean
   name?: boolean
   createdAt?: boolean
+  avatarUrl?: boolean
+  coverUrl?: boolean
   xp?: boolean
   level?: boolean
   currentStreak?: boolean
@@ -1014,6 +1100,8 @@ export type UserSelectScalar = {
   passwordHash?: boolean
   name?: boolean
   createdAt?: boolean
+  avatarUrl?: boolean
+  coverUrl?: boolean
   xp?: boolean
   level?: boolean
   currentStreak?: boolean
@@ -1021,7 +1109,7 @@ export type UserSelectScalar = {
   lastCheckInDate?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "passwordHash" | "name" | "createdAt" | "xp" | "level" | "currentStreak" | "longestStreak" | "lastCheckInDate", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "passwordHash" | "name" | "createdAt" | "avatarUrl" | "coverUrl" | "xp" | "level" | "currentStreak" | "longestStreak" | "lastCheckInDate", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   habits?: boolean | Prisma.User$habitsArgs<ExtArgs>
   moods?: boolean | Prisma.User$moodsArgs<ExtArgs>
@@ -1046,6 +1134,8 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     passwordHash: string
     name: string
     createdAt: Date
+    avatarUrl: string | null
+    coverUrl: string | null
     xp: number
     level: number
     currentStreak: number
@@ -1483,6 +1573,8 @@ export interface UserFieldRefs {
   readonly passwordHash: Prisma.FieldRef<"User", 'String'>
   readonly name: Prisma.FieldRef<"User", 'String'>
   readonly createdAt: Prisma.FieldRef<"User", 'DateTime'>
+  readonly avatarUrl: Prisma.FieldRef<"User", 'String'>
+  readonly coverUrl: Prisma.FieldRef<"User", 'String'>
   readonly xp: Prisma.FieldRef<"User", 'Int'>
   readonly level: Prisma.FieldRef<"User", 'Int'>
   readonly currentStreak: Prisma.FieldRef<"User", 'Int'>

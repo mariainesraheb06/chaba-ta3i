@@ -18,17 +18,16 @@ model User {
   passwordHash String
   name         String
   createdAt    DateTime @default(now())
-
+  avatarUrl    String?
+  coverUrl     String?
   xp             Int      @default(0)
   level          Int      @default(1)
   currentStreak  Int      @default(0)
   longestStreak  Int      @default(0)
   lastCheckInDate DateTime?
-
-  habits       Habit[]
-  moods        Mood[]
-  chatMessages ChatMessage[]
-
+  habits           Habit[]
+  moods            Mood[]
+  chatMessages     ChatMessage[]
   userAchievements UserAchievement[]
 }
 

@@ -75,12 +75,52 @@ router.get("/me", requireAuth, async (req: AuthRequest, res) => {
   try {
     const user = await prisma.user.findUnique({
       where: { id: req.userId },
-      select: { id: true, email: true, name: true, xp: true, level: true, currentStreak: true, longestStreak: true },
+      select: {
+        id: true,
+        email: true,
+        name: true,
+        avatarUrl: true,
+        coverUrl: true,
+        xp: true,
+        level: true,
+        currentStreak: true,
+        longestStreak: true,
+      },
     });
     res.json(user);
   } catch (error) {
     console.log("Get profile error:", error);
     res.status(500).json({ error: "Failed to fetch profile" });
+  }
+});
+
+router.patch("/me", requireAuth, async (req: AuthRequest, res) => {
+  try {
+    const { avatarUrl, coverUrl } = req.body;
+
+    const user = await prisma.user.update({
+      where: { id: req.userId },
+      data: {
+        ...(avatarUrl && { avatarUrl }),
+        ...(coverUrl && { coverUrl }),
+      },
+      select: {
+        id: true,
+        email: true,
+        name: true,
+        avatarUrl: true,
+        coverUrl: true,
+        xp: true,
+        level: true,
+        currentStreak: true,
+        longestStreak: true,
+      },
+    });
+
+    res.json(user);
+  } catch (error) {
+    console.log("Update profile error:", error);
+    res.status(500).json({ error: "Failed to update profile" });
   }
 });
 
@@ -95,6 +135,30 @@ router.get("/achievements", requireAuth, async (req: AuthRequest, res) => {
   } catch (error) {
     console.log("Get achievements error:", error);
     res.status(500).json({ error: "Failed to fetch achievements" });
+  }
+});
+
+router.get("/activity", requireAuth, async (req: AuthRequest, res) => {
+  try {
+    const ninetyDaysAgo = new Date();
+    ninetyDaysAgo.setDate(ninetyDaysAgo.getDate() - 90);
+
+    const habits = await prisma.habit.findMany({
+      where: { userId: req.userId },
+      include: { checkIns: { where: { date: { gte: ninetyDaysAgo }, completed: true } } },
+    });
+
+    const dateSet = new Set<string>();
+    for (const habit of habits) {
+      for (const c of habit.checkIns) {
+        dateSet.add(c.date.toISOString().split("T")[0]);
+      }
+    }
+
+    res.json({ activeDates: Array.from(dateSet) });
+  } catch (error) {
+    console.log("Get activity error:", error);
+    res.status(500).json({ error: "Failed to fetch activity" });
   }
 });
 
