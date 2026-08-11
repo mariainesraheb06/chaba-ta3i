@@ -1,6 +1,6 @@
 # Chaba Ta3i 🌸
 
-Chaba Ta3i is a full-stack + mobile personal transformation app that helps a girl track her "glow up" journey — physical, mental, emotional, spiritual, and personal growth — through daily habits, mood journaling, and an AI coach that gives advice based on her real data, not generic tips.
+Chaba Ta3i is a full-stack personal transformation platform that helps a girl track her "glow up" journey — physical, mental, emotional, spiritual, and personal growth — through daily habits, mood journaling, gamified progress, and an AI coach that gives advice based on her real data, not generic tips.
 
 ## The Core Idea
 
@@ -16,95 +16,83 @@ Each habit a user logs feeds into one of these pillars. The pillars combine into
 
 ## Core Features
 
-- **Daily Check-In** — a 30-second ritual: tick off habits, log mood, write one line in the journal.
-- **Glow Meter** — a visual (circular progress ring) showing the current overall score and per-pillar breakdown.
-- **Streaks** — consecutive-day tracking per habit, to build consistency.
-- **Glow Level / XP System** — cumulative progress mapped to named levels with visual badges.
-- **AI Coach ("Chaba")** — a chat feature powered by the Claude API. Unlike a generic chatbot, Chaba is given the user's actual habit history, streaks, and mood trends as context, so her advice is personalized (e.g. noticing a mood dip after several skipped gym days and suggesting a lighter plan).
-- **Weekly Glow Report** — an auto-generated, shareable summary of the week's progress across all 5 pillars.
-- **Private Mode** — a toggle to hide sensitive pillars (spiritual, confidence) from the main dashboard view, since that data can be personal.
-- **Cross-Platform** — full feature parity between the web app and the mobile app, backed by the same account and data.
+- **Authentication** — secure signup/login with hashed passwords (bcrypt) and JWT sessions, presented as a centered glassmorphic card with animated transitions and a password visibility toggle.
+- **Landing Page** — animated hero section with floating petal decorations, feature previews, and a call-to-action, built with Framer Motion.
+- **Daily Check-In** — tick off habits, log mood, write a journal entry.
+- **Glow Meter** — a visual circular progress ring showing the current overall score.
+- **Streaks** — real, backend-calculated consecutive-day tracking per user, recalculated automatically on each check-in.
+- **XP & Levels** — every check-in awards XP; XP accumulates into levels, displayed live on the Dashboard.
+- **Achievements** — unlockable badges (e.g. "7-Day Streak", "First Journal Entry", "Level 5 Reached") automatically awarded based on real activity.
+- **Dashboard "Life Hub"** — a widget-based home screen: daily quote, current streak, XP/level progress, Glow Meter, and habit list, all in a glassmorphic card layout.
+- **Journal** — mood picker + free-text entries, persisted per user.
+- **AI Coach ("Chaba")** — a chat feature powered by a free LLM API (Groq/Llama), given the user's actual habit history, streaks, and mood trends as context, so her advice is personalized and non-generic. Full conversation history is saved and reloads on refresh.
+- **Weekly Glow Report** — an auto-generated summary of the week's progress across all 5 pillars, including the user's current Glow Level.
+- **Design System** — a custom "Petal Glow" pink gradient theme, glassmorphism components (`GlassCard`), animated gradient buttons with ripple effects, animated loading skeletons, and Framer Motion transitions used consistently across the app.
 
 ## Tech Stack
 
 | Layer | Technology | Why |
 |---|---|---|
-| Web frontend | React + Vite + TypeScript + Tailwind CSS | Fast dev experience, shares mental model with mobile |
-| Mobile | React Native (Expo) | Reuses React knowledge, one codebase for iOS + Android |
-| Backend | Node.js + Express + TypeScript | Same language as frontend, one skill set end to end |
-| Database | PostgreSQL + Prisma ORM | Habits, streaks, and users are relational data |
+| Frontend | React + Vite + TypeScript + Tailwind CSS v4 | Fast dev experience, custom design tokens via `@theme` |
+| Animation | Framer Motion | Smooth, declarative animations (fades, slides, transitions) |
+| State | Zustand | Lightweight global state for habits and auth |
+| Backend | Node.js + Express + TypeScript (via `tsx`) | Type-safe API, runs TS directly without a build step |
+| Database | PostgreSQL (Neon, free tier) + Prisma ORM | Relational data (users, habits, streaks, achievements) |
 | Auth | JWT + bcrypt | Stateless, secure, industry-standard |
-| AI Coach | Anthropic Claude API | Context-aware coaching using the user's real logged data |
-| Hosting | Vercel (web), Render/Railway (backend + DB), Expo EAS (mobile builds) | Free-tier friendly, beginner-accessible |
+| AI Coach | Groq API (Llama 3.3, free tier) | Context-aware coaching using the user's real logged data, at zero cost |
+| Icons | lucide-react | Clean, consistent icon set |
 
 ## Project Structure
 
 chaba-ta3i/
 ├── apps/
-│   ├── web/                      # React + Vite + TS web app
-│   │   ├── src/
-│   │   │   ├── components/       # HabitCard, GlowMeter, ChatBubble, etc.
-│   │   │   ├── pages/            # Home, Login, Dashboard, Journal, Chat, Report
-│   │   │   ├── hooks/            # useHabits, useAuth, useChat
-│   │   │   ├── lib/              # api.ts (fetch wrapper), auth.ts
-│   │   │   ├── store/            # Zustand/global state
-│   │   │   ├── types/            # local or shared TS types
-│   │   │   ├── App.tsx
-│   │   │   └── main.tsx
-│   │   └── package.json
-│   │
-│   └── mobile/                   # React Native (Expo) app
-│       ├── src/
-│       │   ├── components/
-│       │   ├── screens/          # mirrors web pages, native UI
-│       │   ├── hooks/
-│       │   ├── navigation/       # React Navigation setup
-│       │   └── lib/
-│       ├── App.tsx
-│       └── package.json
+│ └── web/ # React + Vite + TS web app
+│ ├── src/
+│ │ ├── components/ # HabitCard, GlassCard, GradientButton, Skeleton,
+│ │ │ # FadeIn, SlideUp, FloatingPetals, widgets, etc.
+│ │ ├── pages/ # Landing, Login, Dashboard, Journal, Chat, Report
+│ │ ├── lib/ # api.ts (backend fetch wrapper)
+│ │ ├── store/ # useHabitsStore, useAuthStore (Zustand)
+│ │ ├── App.tsx
+│ │ └── main.tsx
+│ └── package.json
 │
-├── server/                       # Node + Express + TS backend
-│   ├── src/
-│   │   ├── routes/               # auth, habits, checkins, moods, chat
-│   │   ├── controllers/
-│   │   ├── services/             # streak.service.ts, glowScore.service.ts, aiCoach.service.ts
-│   │   ├── middleware/           # auth middleware, error handler
-│   │   ├── prisma/
-│   │   │   └── schema.prisma     # User, Habit, CheckIn, Mood, ChatMessage models
-│   │   └── index.ts
-│   └── package.json
+├── server/ # Node + Express + TS backend
+│ ├── src/
+│ │ ├── routes/ # auth, habits, checkins, moods, chat, reports
+│ │ ├── services/ # streak, glowScore, weeklyReport, aiCoach,
+│ │ │ # gamification, achievements
+│ │ ├── middleware/ # auth middleware (JWT verification)
+│ │ ├── scripts/ # one-off scripts (e.g. seedAchievements)
+│ │ ├── prisma/
+│ │ │ └── schema.prisma # User, Habit, CheckIn, Mood, ChatMessage,
+│ │ │ # Achievement, UserAchievement models
+│ │ └── index.ts
+│ └── package.json
 │
 ├── packages/
-│   └── shared/                   # Code/types shared across web, mobile, and server
-│       ├── types.ts              # Habit, User, GlowScore, etc.
-│       ├── glowScore.js          # Glow Score calculation logic
-│       └── constants.ts
+│ └── shared/ # Early standalone logic (glowScore.ts, streak.ts, types.ts)
 │
 ├── notes/
-│   └── daylog.md                 # daily build log/reflections
+│ └── daylog.md # daily build log/reflections
 │
 ├── .gitignore
-├── README.md
-└── package.json                  # root workspace config
+└── README.md
 
 ## Data Models
 
-- **User** — account info, auth credentials
+- **User** — account info, auth credentials, XP, level, current/longest streak
 - **Habit** — a trackable habit belonging to a user, tied to one of the 5 pillars
 - **CheckIn** — a record of a habit being completed on a specific date
 - **Mood** — a daily mood/journal entry
 - **ChatMessage** — a message exchanged with the AI Coach, stored for conversation history
+- **Achievement** — a fixed, seeded definition of an unlockable badge
+- **UserAchievement** — a join record marking that a specific user unlocked a specific achievement
 
 ## How It's Being Built
 
-This project is being built as a hands-on learning project — no tutorials, entirely through working with an LLM as a teacher/pair-programmer, across an 80-day plan covering:
-1. JavaScript/TypeScript fundamentals
-2. React (web frontend)
-3. Node/Express/PostgreSQL (backend)
-4. React Native (mobile)
-5. AI Coach integration + signature features
-6. Deployment
+This project is being built as a hands-on learning project — no tutorials, entirely through working with an LLM as a teacher/pair-programmer. It started as a 30-day full-stack MVP (auth, habits, streaks, journal, AI coach, weekly report) and is being extended into a full premium product with a custom design system, gamification, and additional features (community, Pinterest-style boards, cycle tracking, location recommendations, mood-based media suggestions) over a longer timeline.
 
 ## Status
 
-🚧 In active development — Phase 1 (JS/TS foundations).
+🚧 In active development — core MVP complete; visual redesign and gamification (XP, levels, achievements) in progress.

@@ -58,6 +58,11 @@ export const api = {
 
   getMoods: () => apiFetch("/moods"),
 
+  updateProfile: (avatarUrl?: string, coverUrl?: string) =>
+    apiFetch("/auth/me", { method: "PATCH", body: JSON.stringify({ avatarUrl, coverUrl }) }),
+
+  getActivity: () => apiFetch("/auth/activity"),
+
    createMood: (moodEmoji: string, note: string, images: string[], emotions: string[], tags: string[]) =>
     apiFetch("/moods", { method: "POST", body: JSON.stringify({ moodEmoji, note, images, emotions, tags }) }),
 
