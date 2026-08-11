@@ -29,6 +29,9 @@ model User {
   moods            Mood[]
   chatMessages     ChatMessage[]
   userAchievements UserAchievement[]
+  posts            Post[]
+  likes            Like[]
+  comments         Comment[]
 }
 
 model Habit {
@@ -98,4 +101,42 @@ model UserAchievement {
   achievement Achievement @relation(fields: [achievementId], references: [id])
 
   @@unique([userId, achievementId]) // a user can only unlock each achievement once
+}
+
+model Post {
+  id        String   @id @default(uuid())
+  content   String
+  images    String[] @default([])
+  createdAt DateTime @default(now())
+
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+
+  likes     Like[]
+  comments  Comment[]
+}
+
+model Like {
+  id        String   @id @default(uuid())
+  createdAt DateTime @default(now())
+
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+
+  postId    String
+  post      Post     @relation(fields: [postId], references: [id])
+
+  @@unique([userId, postId]) // a user can only like a post once
+}
+
+model Comment {
+  id        String   @id @default(uuid())
+  content   String
+  createdAt DateTime @default(now())
+
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+
+  postId    String
+  post      Post     @relation(fields: [postId], references: [id])
 }
