@@ -6,6 +6,7 @@ import { uploadImage } from "../lib/uploadImage";
 import GlassCard from "../components/GlassCard";
 import GradientButton from "../components/GradientButton";
 import SlideUp from "../components/SlideUp";
+import ImageLightbox from "../components/ImageLightbox";
 
 interface Post {
   id: string;
@@ -27,6 +28,7 @@ function Community() {
   const [page, setPage] = useState(1);
   const [loading, setLoading] = useState(true);
   const [hasMore, setHasMore] = useState(true);
+  const [lightboxImage, setLightboxImage] = useState<string | null>(null);
 
   useEffect(() => {
     loadPosts(1);
@@ -108,8 +110,6 @@ function Community() {
     }
   }
 
-  // Updates a post's content in local state right after a successful edit,
-  // so the change shows immediately without needing a full page refresh.
   function handleUpdated(postId: string, newContent: string) {
     setPosts((prev) => prev.map((p) => (p.id === postId ? { ...p, content: newContent } : p)));
   }
@@ -145,6 +145,8 @@ function Community() {
 
         {loading ? (
           <p className="text-gray-400 text-center">Loading feed...</p>
+        ) : posts.length === 0 ? (
+          <p className="text-gray-400 text-center py-8">No posts yet — be the first to share your glow-up! 🌸</p>
         ) : (
           <>
             {posts.map((post) => (
@@ -154,6 +156,7 @@ function Community() {
                 onToggleLike={handleToggleLike}
                 onDelete={handleDelete}
                 onUpdated={handleUpdated}
+                onImageClick={setLightboxImage}
               />
             ))}
             {hasMore && (
@@ -164,6 +167,8 @@ function Community() {
           </>
         )}
       </div>
+
+      <ImageLightbox imageUrl={lightboxImage} onClose={() => setLightboxImage(null)} />
     </SlideUp>
   );
 }
@@ -173,11 +178,13 @@ function PostCard({
   onToggleLike,
   onDelete,
   onUpdated,
+  onImageClick,
 }: {
   post: Post;
   onToggleLike: (post: Post) => void;
   onDelete: (id: string) => void;
   onUpdated: (postId: string, newContent: string) => void;
+  onImageClick: (url: string) => void;
 }) {
   const [showComments, setShowComments] = useState(false);
   const [commentText, setCommentText] = useState("");
@@ -207,78 +214,85 @@ function PostCard({
   }
 
   return (
-    <GlassCard className="mb-3">
-      <div className="flex items-center gap-2 mb-2">
-        <div className="w-8 h-8 rounded-full bg-petal-100 overflow-hidden flex items-center justify-center text-sm">
-          {post.user.avatarUrl ? <img src={post.user.avatarUrl} className="w-full h-full object-cover" /> : "🌸"}
-        </div>
-        <span className="font-medium text-gray-700 text-sm">{post.user.name}</span>
-        <button onClick={() => setIsEditing(!isEditing)} className="ml-auto text-xs text-gray-300 hover:text-petal-500">
-          Edit
-        </button>
-        <button onClick={() => onDelete(post.id)} className="text-xs text-gray-300 hover:text-red-400">
-          Delete
-        </button>
-      </div>
-
-      {isEditing ? (
-        <div className="mb-2">
-          <textarea
-            value={editContent}
-            onChange={(e) => setEditContent(e.target.value)}
-            className="w-full border border-petal-200 rounded-lg p-2 text-sm mb-2"
-            rows={2}
-          />
-          <button onClick={handleSaveEdit} className="text-xs text-petal-600 font-medium">
-            Save
+    <motion.div whileHover={{ y: -2 }} transition={{ duration: 0.2 }}>
+      <GlassCard className="mb-3">
+        <div className="flex items-center gap-2 mb-2">
+          <div className="w-8 h-8 rounded-full bg-petal-100 overflow-hidden flex items-center justify-center text-sm">
+            {post.user.avatarUrl ? <img src={post.user.avatarUrl} className="w-full h-full object-cover" /> : "🌸"}
+          </div>
+          <span className="font-medium text-gray-700 text-sm">{post.user.name}</span>
+          <button onClick={() => setIsEditing(!isEditing)} className="ml-auto text-xs text-gray-300 hover:text-petal-500">
+            Edit
+          </button>
+          <button onClick={() => onDelete(post.id)} className="text-xs text-gray-300 hover:text-red-400">
+            Delete
           </button>
         </div>
-      ) : (
-        <p className="text-gray-700 mb-2">{post.content}</p>
-      )}
 
-      {post.images.length > 0 && (
-        <div className="flex gap-2 mb-2 flex-wrap">
-          {post.images.map((url) => (
-            <img key={url} src={url} className="w-24 h-24 object-cover rounded-lg" />
-          ))}
-        </div>
-      )}
-
-      <div className="flex gap-4 text-sm text-gray-500">
-        <motion.button
-          onClick={() => onToggleLike(post)}
-          whileTap={{ scale: 1.3 }}
-          transition={{ type: "spring", stiffness: 400, damping: 10 }}
-          className={post.likedByMe ? "text-petal-600" : ""}
-        >
-          {post.likedByMe ? "💗" : "🤍"} {post.likeCount}
-        </motion.button>
-        <button onClick={() => setShowComments(!showComments)}>💬 {comments.length}</button>
-      </div>
-
-      {showComments && (
-        <div className="mt-3 border-t border-petal-100 pt-3">
-          {comments.map((c) => (
-            <p key={c.id} className="text-sm mb-1">
-              <span className="font-medium">{c.user.name}:</span> {c.content}
-            </p>
-          ))}
-          <div className="flex gap-2 mt-2">
-            <input
-              type="text"
-              value={commentText}
-              onChange={(e) => setCommentText(e.target.value)}
-              placeholder="Add a comment..."
-              className="flex-1 border border-petal-200 rounded-lg p-2 text-sm"
+        {isEditing ? (
+          <div className="mb-2">
+            <textarea
+              value={editContent}
+              onChange={(e) => setEditContent(e.target.value)}
+              className="w-full border border-petal-200 rounded-lg p-2 text-sm mb-2"
+              rows={2}
             />
-            <button onClick={handleAddComment} className="text-petal-600 text-sm">
-              Send
+            <button onClick={handleSaveEdit} className="text-xs text-petal-600 font-medium">
+              Save
             </button>
           </div>
+        ) : (
+          <p className="text-gray-700 mb-2">{post.content}</p>
+        )}
+
+        {post.images.length > 0 && (
+          <div className="flex gap-2 mb-2 flex-wrap">
+            {post.images.map((url) => (
+              <img
+                key={url}
+                src={url}
+                onClick={() => onImageClick(url)}
+                className="w-24 h-24 object-cover rounded-lg cursor-pointer hover:opacity-90 transition"
+              />
+            ))}
+          </div>
+        )}
+
+        <div className="flex gap-4 text-sm text-gray-500">
+          <motion.button
+            onClick={() => onToggleLike(post)}
+            whileTap={{ scale: 1.3 }}
+            transition={{ type: "spring", stiffness: 400, damping: 10 }}
+            className={post.likedByMe ? "text-petal-600" : ""}
+          >
+            {post.likedByMe ? "💗" : "🤍"} {post.likeCount}
+          </motion.button>
+          <button onClick={() => setShowComments(!showComments)}>💬 {comments.length}</button>
         </div>
-      )}
-    </GlassCard>
+
+        {showComments && (
+          <div className="mt-3 border-t border-petal-100 pt-3">
+            {comments.map((c) => (
+              <p key={c.id} className="text-sm mb-1">
+                <span className="font-medium">{c.user.name}:</span> {c.content}
+              </p>
+            ))}
+            <div className="flex gap-2 mt-2">
+              <input
+                type="text"
+                value={commentText}
+                onChange={(e) => setCommentText(e.target.value)}
+                placeholder="Add a comment..."
+                className="flex-1 border border-petal-200 rounded-lg p-2 text-sm"
+              />
+              <button onClick={handleAddComment} className="text-petal-600 text-sm">
+                Send
+              </button>
+            </div>
+          </div>
+        )}
+      </GlassCard>
+    </motion.div>
   );
 }
 
