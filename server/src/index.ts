@@ -10,6 +10,8 @@ import chatRoutes from "./routes/chat.routes.js";
 import reportRoutes from "./routes/reports.routes.js";
 import postRoutes from "./routes/posts.routes.js";
 import { requireAuth, type AuthRequest } from "./middleware/auth.middleware.js";
+import boardRoutes from "./routes/boards.routes.js";
+
 
 const app = express();
 const PORT = 3000;
@@ -32,6 +34,7 @@ app.use("/moods", moodRoutes);
 app.use("/chat", chatRoutes);
 app.use("/reports", reportRoutes);
 app.use("/posts", postRoutes);
+app.use("/boards", boardRoutes);
 
 app.listen(PORT, () => {
   console.log(`Server running on http://localhost:${PORT}`);
