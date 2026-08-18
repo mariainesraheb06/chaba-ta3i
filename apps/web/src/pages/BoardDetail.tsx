@@ -61,6 +61,28 @@ function BoardDetail() {
     }
   }
 
+  async function handleDeleteImage(imageId: string) {
+    if (!confirm("Delete this image?")) return;
+    try {
+      await api.deleteBoardImage(imageId);
+      setBoard((prev) =>
+        prev ? { ...prev, images: prev.images.filter((img) => img.id !== imageId) } : prev
+      );
+    } catch (err) {
+      console.log("Failed to delete image:", err);
+    }
+  }
+
+  async function handleDeleteBoard() {
+    if (!board || !confirm(`Delete the entire board "${board.name}"? This cannot be undone.`)) return;
+    try {
+      await api.deleteBoard(board.id);
+      window.location.href = "/boards";
+    } catch (err) {
+      console.log("Failed to delete board:", err);
+    }
+  }
+
   if (loading) {
     return <p className="text-center text-gray-400 mt-10">Loading board...</p>;
   }
@@ -78,16 +100,24 @@ function BoardDetail() {
 
         <div className="flex items-center justify-between mb-4">
           <h2 className="text-2xl font-bold font-display text-petal-900">{board.name}</h2>
-          <label className="text-sm bg-petal-600 text-white px-4 py-2 rounded-lg cursor-pointer">
-            {uploading ? "Uploading..." : "+ Add Photos"}
-            <input
-              type="file"
-              accept="image/*"
-              multiple
-              className="hidden"
-              onChange={handleImageUpload}
-            />
-          </label>
+          <div className="flex gap-2">
+            <label className="text-sm bg-petal-600 text-white px-4 py-2 rounded-lg cursor-pointer">
+              {uploading ? "Uploading..." : "+ Add Photos"}
+              <input
+                type="file"
+                accept="image/*"
+                multiple
+                className="hidden"
+                onChange={handleImageUpload}
+              />
+            </label>
+            <button
+              onClick={handleDeleteBoard}
+              className="text-sm text-red-400 px-3 py-2 rounded-lg hover:bg-red-50"
+            >
+              Delete Board
+            </button>
+          </div>
         </div>
 
         {board.images.length === 0 ? (
@@ -99,12 +129,19 @@ function BoardDetail() {
         ) : (
           <div className="columns-2 gap-3">
             {board.images.map((img) => (
-              <img
-                key={img.id}
-                src={img.imageUrl}
-                onClick={() => setLightboxImage(img.imageUrl)}
-                className="w-full rounded-lg cursor-pointer hover:opacity-90 transition break-inside-avoid"
-              />
+              <div key={img.id} className="relative group mb-3 break-inside-avoid">
+                <img
+                  src={img.imageUrl}
+                  onClick={() => setLightboxImage(img.imageUrl)}
+                  className="w-full rounded-lg cursor-pointer hover:opacity-90 transition"
+                />
+                <button
+                  onClick={() => handleDeleteImage(img.id)}
+                  className="absolute top-1 right-1 bg-black/60 text-white text-xs w-6 h-6 rounded-full opacity-0 group-hover:opacity-100 transition"
+                >
+                  ×
+                </button>
+              </div>
             ))}
           </div>
         )}
