@@ -33,6 +33,7 @@ model User {
   likes            Like[]
   comments         Comment[]
   boards Board[]
+  cycleLogs CycleLog[]
 }
 
 model Habit {
@@ -161,4 +162,15 @@ model BoardImage {
 
   boardId   String
   board     Board    @relation(fields: [boardId], references: [id])
+}
+
+model CycleLog {
+  id              String   @id @default(uuid())
+  periodStartDate DateTime
+  periodEndDate   DateTime?
+  cycleLength     Int?     // days, calculated once the next period starts
+  createdAt       DateTime @default(now())
+
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
 }

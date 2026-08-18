@@ -395,7 +395,8 @@ export const ModelName = {
   Like: 'Like',
   Comment: 'Comment',
   Board: 'Board',
-  BoardImage: 'BoardImage'
+  BoardImage: 'BoardImage',
+  CycleLog: 'CycleLog'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -411,7 +412,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "habit" | "checkIn" | "mood" | "chatMessage" | "achievement" | "userAchievement" | "post" | "like" | "comment" | "board" | "boardImage"
+    modelProps: "user" | "habit" | "checkIn" | "mood" | "chatMessage" | "achievement" | "userAchievement" | "post" | "like" | "comment" | "board" | "boardImage" | "cycleLog"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1303,6 +1304,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    CycleLog: {
+      payload: Prisma.$CycleLogPayload<ExtArgs>
+      fields: Prisma.CycleLogFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.CycleLogFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CycleLogPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.CycleLogFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CycleLogPayload>
+        }
+        findFirst: {
+          args: Prisma.CycleLogFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CycleLogPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.CycleLogFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CycleLogPayload>
+        }
+        findMany: {
+          args: Prisma.CycleLogFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CycleLogPayload>[]
+        }
+        create: {
+          args: Prisma.CycleLogCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CycleLogPayload>
+        }
+        createMany: {
+          args: Prisma.CycleLogCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.CycleLogCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CycleLogPayload>[]
+        }
+        delete: {
+          args: Prisma.CycleLogDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CycleLogPayload>
+        }
+        update: {
+          args: Prisma.CycleLogUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CycleLogPayload>
+        }
+        deleteMany: {
+          args: Prisma.CycleLogDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.CycleLogUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.CycleLogUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CycleLogPayload>[]
+        }
+        upsert: {
+          args: Prisma.CycleLogUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CycleLogPayload>
+        }
+        aggregate: {
+          args: Prisma.CycleLogAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCycleLog>
+        }
+        groupBy: {
+          args: Prisma.CycleLogGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CycleLogGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.CycleLogCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CycleLogCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -1479,6 +1554,18 @@ export const BoardImageScalarFieldEnum = {
 } as const
 
 export type BoardImageScalarFieldEnum = (typeof BoardImageScalarFieldEnum)[keyof typeof BoardImageScalarFieldEnum]
+
+
+export const CycleLogScalarFieldEnum = {
+  id: 'id',
+  periodStartDate: 'periodStartDate',
+  periodEndDate: 'periodEndDate',
+  cycleLength: 'cycleLength',
+  createdAt: 'createdAt',
+  userId: 'userId'
+} as const
+
+export type CycleLogScalarFieldEnum = (typeof CycleLogScalarFieldEnum)[keyof typeof CycleLogScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -1695,6 +1782,7 @@ export type GlobalOmitConfig = {
   comment?: Prisma.CommentOmit
   board?: Prisma.BoardOmit
   boardImage?: Prisma.BoardImageOmit
+  cycleLog?: Prisma.CycleLogOmit
 }
 
 /* Types for Logging */

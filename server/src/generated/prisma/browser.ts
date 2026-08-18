@@ -77,3 +77,8 @@ export type Board = Prisma.BoardModel
  * 
  */
 export type BoardImage = Prisma.BoardImageModel
+/**
+ * Model CycleLog
+ * 
+ */
+export type CycleLog = Prisma.CycleLogModel

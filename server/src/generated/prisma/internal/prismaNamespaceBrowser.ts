@@ -62,7 +62,8 @@ export const ModelName = {
   Like: 'Like',
   Comment: 'Comment',
   Board: 'Board',
-  BoardImage: 'BoardImage'
+  BoardImage: 'BoardImage',
+  CycleLog: 'CycleLog'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -218,6 +219,18 @@ export const BoardImageScalarFieldEnum = {
 } as const
 
 export type BoardImageScalarFieldEnum = (typeof BoardImageScalarFieldEnum)[keyof typeof BoardImageScalarFieldEnum]
+
+
+export const CycleLogScalarFieldEnum = {
+  id: 'id',
+  periodStartDate: 'periodStartDate',
+  periodEndDate: 'periodEndDate',
+  cycleLength: 'cycleLength',
+  createdAt: 'createdAt',
+  userId: 'userId'
+} as const
+
+export type CycleLogScalarFieldEnum = (typeof CycleLogScalarFieldEnum)[keyof typeof CycleLogScalarFieldEnum]
 
 
 export const SortOrder = {
