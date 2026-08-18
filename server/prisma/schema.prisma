@@ -32,6 +32,7 @@ model User {
   posts            Post[]
   likes            Like[]
   comments         Comment[]
+  boards Board[]
 }
 
 model Habit {
@@ -139,4 +140,25 @@ model Comment {
 
   postId    String
   post      Post     @relation(fields: [postId], references: [id])
+}
+
+model Board {
+  id        String   @id @default(uuid())
+  name      String
+  createdAt DateTime @default(now())
+
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+
+  images    BoardImage[]
+}
+
+model BoardImage {
+  id        String   @id @default(uuid())
+  imageUrl  String
+  order     Int      @default(0)
+  createdAt DateTime @default(now())
+
+  boardId   String
+  board     Board    @relation(fields: [boardId], references: [id])
 }
