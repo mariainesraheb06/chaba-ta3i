@@ -1,5 +1,6 @@
 // apps/web/src/pages/Community.tsx
 import { useEffect, useState } from "react";
+import { motion } from "framer-motion";
 import { api } from "../lib/api";
 import { uploadImage } from "../lib/uploadImage";
 import GlassCard from "../components/GlassCard";
@@ -39,7 +40,7 @@ function Community() {
       } else {
         setPosts((prev) => [...prev, ...data]);
       }
-      setHasMore(data.length === 10); // pageSize is 10 on the backend
+      setHasMore(data.length === 10);
       setPage(pageNum);
     } catch (err) {
       console.log("Failed to load posts:", err);
@@ -78,7 +79,6 @@ function Community() {
   }
 
   async function handleToggleLike(post: Post) {
-    // Optimistic update — flip the UI instantly, before the network call finishes.
     setPosts((prev) =>
       prev.map((p) =>
         p.id === post.id
@@ -95,7 +95,7 @@ function Community() {
       }
     } catch (err) {
       console.log("Failed to toggle like:", err);
-      loadPosts(1); // resync from server if something went wrong
+      loadPosts(1);
     }
   }
 
@@ -106,6 +106,12 @@ function Community() {
     } catch (err) {
       console.log("Failed to delete post:", err);
     }
+  }
+
+  // Updates a post's content in local state right after a successful edit,
+  // so the change shows immediately without needing a full page refresh.
+  function handleUpdated(postId: string, newContent: string) {
+    setPosts((prev) => prev.map((p) => (p.id === postId ? { ...p, content: newContent } : p)));
   }
 
   return (
@@ -142,13 +148,16 @@ function Community() {
         ) : (
           <>
             {posts.map((post) => (
-              <PostCard key={post.id} post={post} onToggleLike={handleToggleLike} onDelete={handleDelete} />
+              <PostCard
+                key={post.id}
+                post={post}
+                onToggleLike={handleToggleLike}
+                onDelete={handleDelete}
+                onUpdated={handleUpdated}
+              />
             ))}
             {hasMore && (
-              <button
-                onClick={() => loadPosts(page + 1)}
-                className="w-full text-petal-600 text-sm py-3"
-              >
+              <button onClick={() => loadPosts(page + 1)} className="w-full text-petal-600 text-sm py-3">
                 Load more
               </button>
             )}
@@ -159,24 +168,22 @@ function Community() {
   );
 }
 
-// Separate component for a single post, kept in this same file for now to keep it simple.
 function PostCard({
   post,
   onToggleLike,
   onDelete,
+  onUpdated,
 }: {
   post: Post;
   onToggleLike: (post: Post) => void;
   onDelete: (id: string) => void;
+  onUpdated: (postId: string, newContent: string) => void;
 }) {
   const [showComments, setShowComments] = useState(false);
   const [commentText, setCommentText] = useState("");
   const [comments, setComments] = useState(post.comments);
-
-  // We check ownership by comparing to the currently logged in user — a simple
-  // way to do this without a global auth context is to just compare against
-  // localStorage's saved email indirectly via the post's own data isn't enough,
-  // so for now we rely on the backend's 404 response to silently block unauthorized deletes.
+  const [isEditing, setIsEditing] = useState(false);
+  const [editContent, setEditContent] = useState(post.content);
 
   async function handleAddComment() {
     if (commentText.trim() === "") return;
@@ -189,6 +196,16 @@ function PostCard({
     }
   }
 
+  async function handleSaveEdit() {
+    try {
+      await api.updatePost(post.id, editContent, post.images);
+      onUpdated(post.id, editContent);
+      setIsEditing(false);
+    } catch (err) {
+      console.log("Failed to update post:", err);
+    }
+  }
+
   return (
     <GlassCard className="mb-3">
       <div className="flex items-center gap-2 mb-2">
@@ -196,12 +213,29 @@ function PostCard({
           {post.user.avatarUrl ? <img src={post.user.avatarUrl} className="w-full h-full object-cover" /> : "🌸"}
         </div>
         <span className="font-medium text-gray-700 text-sm">{post.user.name}</span>
-        <button onClick={() => onDelete(post.id)} className="ml-auto text-xs text-gray-300 hover:text-red-400">
+        <button onClick={() => setIsEditing(!isEditing)} className="ml-auto text-xs text-gray-300 hover:text-petal-500">
+          Edit
+        </button>
+        <button onClick={() => onDelete(post.id)} className="text-xs text-gray-300 hover:text-red-400">
           Delete
         </button>
       </div>
 
-      <p className="text-gray-700 mb-2">{post.content}</p>
+      {isEditing ? (
+        <div className="mb-2">
+          <textarea
+            value={editContent}
+            onChange={(e) => setEditContent(e.target.value)}
+            className="w-full border border-petal-200 rounded-lg p-2 text-sm mb-2"
+            rows={2}
+          />
+          <button onClick={handleSaveEdit} className="text-xs text-petal-600 font-medium">
+            Save
+          </button>
+        </div>
+      ) : (
+        <p className="text-gray-700 mb-2">{post.content}</p>
+      )}
 
       {post.images.length > 0 && (
         <div className="flex gap-2 mb-2 flex-wrap">
@@ -212,9 +246,14 @@ function PostCard({
       )}
 
       <div className="flex gap-4 text-sm text-gray-500">
-        <button onClick={() => onToggleLike(post)} className={post.likedByMe ? "text-petal-600" : ""}>
+        <motion.button
+          onClick={() => onToggleLike(post)}
+          whileTap={{ scale: 1.3 }}
+          transition={{ type: "spring", stiffness: 400, damping: 10 }}
+          className={post.likedByMe ? "text-petal-600" : ""}
+        >
           {post.likedByMe ? "💗" : "🤍"} {post.likeCount}
-        </button>
+        </motion.button>
         <button onClick={() => setShowComments(!showComments)}>💬 {comments.length}</button>
       </div>
 

@@ -10,7 +10,6 @@ function getToken(): string | null {
 // and the base URL, so every other file doesn't repeat this boilerplate.
 async function apiFetch(path: string, options: RequestInit = {}) {
   const token = getToken();
-
   const response = await fetch(`${API_URL}${path}`, {
     ...options,
     headers: {
@@ -19,24 +18,19 @@ async function apiFetch(path: string, options: RequestInit = {}) {
       ...options.headers,
     },
   });
-
   if (!response.ok) {
     const errorData = await response.json().catch(() => ({}));
     throw new Error(errorData.error || "Something went wrong");
   }
-
   // Handle empty responses (like DELETE calls that return 204 No Content).
   if (response.status === 204) return null;
-
   return response.json();
 }
 
 export const api = {
-
   getAchievements: () => apiFetch("/auth/achievements"),
-  
-  getChatHistory: () => apiFetch("/chat/history"),
 
+  getChatHistory: () => apiFetch("/chat/history"),
   sendChatMessage: (message: string) =>
     apiFetch("/chat", { method: "POST", body: JSON.stringify({ message }) }),
 
@@ -63,7 +57,7 @@ export const api = {
 
   getActivity: () => apiFetch("/auth/activity"),
 
-   createMood: (moodEmoji: string, note: string, images: string[], emotions: string[], tags: string[]) =>
+  createMood: (moodEmoji: string, note: string, images: string[], emotions: string[], tags: string[]) =>
     apiFetch("/moods", { method: "POST", body: JSON.stringify({ moodEmoji, note, images, emotions, tags }) }),
 
   getWeeklyReport: () => apiFetch("/reports/weekly"),
@@ -72,6 +66,9 @@ export const api = {
 
   createPost: (content: string, images: string[]) =>
     apiFetch("/posts", { method: "POST", body: JSON.stringify({ content, images }) }),
+
+  updatePost: (id: string, content: string, images: string[]) =>
+    apiFetch(`/posts/${id}`, { method: "PUT", body: JSON.stringify({ content, images }) }),
 
   deletePost: (id: string) => apiFetch(`/posts/${id}`, { method: "DELETE" }),
 
@@ -84,4 +81,3 @@ export const api = {
 
   deleteComment: (id: string) => apiFetch(`/posts/comments/${id}`, { method: "DELETE" }),
 };
-
