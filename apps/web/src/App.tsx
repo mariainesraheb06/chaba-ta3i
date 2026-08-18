@@ -10,6 +10,8 @@ import TestUpload from "./pages/TestUpload";
 import Profile from "./pages/Profile";
 import Community from "./pages/Community";
 import Boards from "./pages/Boards";
+import BoardDetail from "./pages/BoardDetail";
+
 
 function App() {
   return (
@@ -38,6 +40,7 @@ function App() {
         <Route path="/boards" element={<Boards />} />
         <Route path="/profile" element={<Profile />} />
         <Route path="/test-upload" element={<TestUpload />} />
+        <Route path="/boards/:id" element={<BoardDetail />} />
       </Routes>
     </BrowserRouter>
   );
