@@ -8,6 +8,7 @@ import Chat from "./pages/Chat";
 import Report from "./pages/Report";
 import TestUpload from "./pages/TestUpload";
 import Profile from "./pages/Profile";
+import Community from "./pages/Community";
 
 function App() {
   return (
@@ -19,6 +20,7 @@ function App() {
         <Link to="/journal" style={{ marginRight: "12px" }}>Journal</Link>
         <Link to="/chat" style={{ marginRight: "12px" }}>Chat</Link>
         <Link to="/report" style={{ marginRight: "12px" }}>Report</Link>
+        <Link to="/community" style={{ marginRight: "12px" }}>Community</Link>
         <Link to="/profile" style={{ marginRight: "12px" }}>Profile</Link>
         <Link to="/test-upload">Test Upload</Link>
       </nav>
@@ -30,6 +32,7 @@ function App() {
         <Route path="/journal" element={<Journal />} />
         <Route path="/chat" element={<Chat />} />
         <Route path="/report" element={<Report />} />
+        <Route path="/community" element={<Community />} />
         <Route path="/profile" element={<Profile />} />
         <Route path="/test-upload" element={<TestUpload />} />
       </Routes>

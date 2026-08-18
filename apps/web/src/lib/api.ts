@@ -67,5 +67,21 @@ export const api = {
     apiFetch("/moods", { method: "POST", body: JSON.stringify({ moodEmoji, note, images, emotions, tags }) }),
 
   getWeeklyReport: () => apiFetch("/reports/weekly"),
+
+  getPosts: (page: number = 1) => apiFetch(`/posts?page=${page}`),
+
+  createPost: (content: string, images: string[]) =>
+    apiFetch("/posts", { method: "POST", body: JSON.stringify({ content, images }) }),
+
+  deletePost: (id: string) => apiFetch(`/posts/${id}`, { method: "DELETE" }),
+
+  likePost: (id: string) => apiFetch(`/posts/${id}/like`, { method: "POST" }),
+
+  unlikePost: (id: string) => apiFetch(`/posts/${id}/like`, { method: "DELETE" }),
+
+  addComment: (postId: string, content: string) =>
+    apiFetch(`/posts/${postId}/comments`, { method: "POST", body: JSON.stringify({ content }) }),
+
+  deleteComment: (id: string) => apiFetch(`/posts/comments/${id}`, { method: "DELETE" }),
 };
 
