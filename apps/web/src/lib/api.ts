@@ -80,4 +80,25 @@ export const api = {
     apiFetch(`/posts/${postId}/comments`, { method: "POST", body: JSON.stringify({ content }) }),
 
   deleteComment: (id: string) => apiFetch(`/posts/comments/${id}`, { method: "DELETE" }),
+
+    getBoards: () => apiFetch("/boards"),
+
+  getBoard: (id: string) => apiFetch(`/boards/${id}`),
+
+  createBoard: (name: string) =>
+    apiFetch("/boards", { method: "POST", body: JSON.stringify({ name }) }),
+
+  renameBoard: (id: string, name: string) =>
+    apiFetch(`/boards/${id}`, { method: "PUT", body: JSON.stringify({ name }) }),
+
+  deleteBoard: (id: string) => apiFetch(`/boards/${id}`, { method: "DELETE" }),
+
+  addBoardImage: (boardId: string, imageUrl: string) =>
+    apiFetch(`/boards/${boardId}/images`, { method: "POST", body: JSON.stringify({ imageUrl }) }),
+
+  deleteBoardImage: (id: string) => apiFetch(`/boards/images/${id}`, { method: "DELETE" }),
+
+  reorderBoardImages: (boardId: string, imageIds: string[]) =>
+    apiFetch(`/boards/${boardId}/reorder`, { method: "PUT", body: JSON.stringify({ imageIds }) }),
 };
+
