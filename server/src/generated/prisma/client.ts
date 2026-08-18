@@ -91,3 +91,13 @@ export type Like = Prisma.LikeModel
  * 
  */
 export type Comment = Prisma.CommentModel
+/**
+ * Model Board
+ * 
+ */
+export type Board = Prisma.BoardModel
+/**
+ * Model BoardImage
+ * 
+ */
+export type BoardImage = Prisma.BoardImageModel
