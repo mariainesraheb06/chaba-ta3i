@@ -100,5 +100,11 @@ export const api = {
 
   reorderBoardImages: (boardId: string, imageIds: string[]) =>
     apiFetch(`/boards/${boardId}/reorder`, { method: "PUT", body: JSON.stringify({ imageIds }) }),
-};
 
+  getCycleStatus: () => apiFetch("/cycle/status"),
+
+  logPeriod: (periodStartDate: string) =>
+    apiFetch("/cycle/log", { method: "POST", body: JSON.stringify({ periodStartDate }) }),
+
+  getCycleHistory: () => apiFetch("/cycle/history"),
+};

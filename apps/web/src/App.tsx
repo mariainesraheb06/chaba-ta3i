@@ -11,7 +11,7 @@ import Profile from "./pages/Profile";
 import Community from "./pages/Community";
 import Boards from "./pages/Boards";
 import BoardDetail from "./pages/BoardDetail";
-
+import CycleTracker from "./pages/CycleTracker";
 
 function App() {
   return (
@@ -25,10 +25,10 @@ function App() {
         <Link to="/report" style={{ marginRight: "12px" }}>Report</Link>
         <Link to="/community" style={{ marginRight: "12px" }}>Community</Link>
         <Link to="/boards" style={{ marginRight: "12px" }}>Boards</Link>
+        <Link to="/cycle" style={{ marginRight: "12px" }}>Cycle</Link>
         <Link to="/profile" style={{ marginRight: "12px" }}>Profile</Link>
         <Link to="/test-upload">Test Upload</Link>
       </nav>
-
       <Routes>
         <Route path="/" element={<Landing />} />
         <Route path="/dashboard" element={<Dashboard />} />
@@ -41,9 +41,9 @@ function App() {
         <Route path="/profile" element={<Profile />} />
         <Route path="/test-upload" element={<TestUpload />} />
         <Route path="/boards/:id" element={<BoardDetail />} />
+        <Route path="/cycle" element={<CycleTracker />} />
       </Routes>
     </BrowserRouter>
   );
 }
-
 export default App;

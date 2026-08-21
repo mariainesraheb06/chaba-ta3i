@@ -1,0 +1,133 @@
+// apps/web/src/pages/CycleTracker.tsx
+import { useEffect, useState } from "react";
+import { api } from "../lib/api";
+import GlassCard from "../components/GlassCard";
+import GradientButton from "../components/GradientButton";
+import SlideUp from "../components/SlideUp";
+
+interface CycleStatus {
+  currentPhase: string;
+  phaseInfo: {
+    name: string;
+    dayRange: string;
+    mood: string;
+    energy: string;
+    symptoms: string[];
+    recommendedFoods: string[];
+    recommendedWorkouts: string[];
+    selfCare: string[];
+  };
+  cycleDay: number;
+  predictedNextPeriod: string;
+  fertileWindowStart: string;
+  fertileWindowEnd: string;
+  averageCycleLength: number;
+}
+
+interface CycleLog {
+  id: string;
+  periodStartDate: string;
+}
+
+function CycleTracker() {
+  const [status, setStatus] = useState<CycleStatus | null>(null);
+  const [history, setHistory] = useState<CycleLog[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [logging, setLogging] = useState(false);
+
+  useEffect(() => {
+    fetchData();
+  }, []);
+
+  async function fetchData() {
+    try {
+      const [statusData, historyData] = await Promise.all([
+        api.getCycleStatus(),
+        api.getCycleHistory(),
+      ]);
+      setStatus(statusData);
+      setHistory(historyData);
+    } catch (err) {
+      console.log("Failed to load cycle data:", err);
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  async function handleLogPeriod() {
+    setLogging(true);
+    try {
+      const today = new Date().toISOString().split("T")[0];
+      await api.logPeriod(today);
+      await fetchData(); // refresh status and history with the new log included
+    } catch (err) {
+      console.log("Failed to log period:", err);
+    } finally {
+      setLogging(false);
+    }
+  }
+
+  if (loading) return <p className="text-center text-gray-400 mt-10">Loading cycle data...</p>;
+
+  return (
+    <SlideUp>
+      <div className="max-w-xl mx-auto mt-8 p-6">
+        <h2 className="text-2xl font-bold font-display text-petal-900 mb-4 text-center">
+          Cycle Tracker
+        </h2>
+
+        <GlassCard className="mb-4 text-center">
+          <GradientButton onClick={handleLogPeriod} disabled={logging}>
+            {logging ? "Logging..." : "Log Period Start Today"}
+          </GradientButton>
+        </GlassCard>
+
+        {!status ? (
+          <GlassCard>
+            <p className="text-gray-400 text-center py-6">
+              Log your first period above to see your cycle predictions and phase info. 🌸
+            </p>
+          </GlassCard>
+        ) : (
+          <>
+            <GlassCard className="mb-4 text-center">
+              <p className="text-xs uppercase tracking-wide text-petal-600 font-medium mb-1">
+                Current Phase — Day {status.cycleDay}
+              </p>
+              <p className="text-2xl font-bold font-display text-petal-900">{status.phaseInfo.name}</p>
+              <p className="text-sm text-gray-500 mt-1">{status.phaseInfo.mood}</p>
+            </GlassCard>
+
+            <div className="grid grid-cols-2 gap-3 mb-4">
+              <GlassCard className="text-center">
+                <p className="text-xs text-gray-500 mb-1">Next Period (predicted)</p>
+                <p className="font-semibold text-petal-600">{status.predictedNextPeriod}</p>
+              </GlassCard>
+              <GlassCard className="text-center">
+                <p className="text-xs text-gray-500 mb-1">Fertile Window</p>
+                <p className="font-semibold text-petal-600 text-sm">
+                  {status.fertileWindowStart} – {status.fertileWindowEnd}
+                </p>
+              </GlassCard>
+            </div>
+          </>
+        )}
+
+        {history.length > 0 && (
+          <GlassCard>
+            <p className="text-xs uppercase tracking-wide text-petal-600 font-medium mb-2">
+              Logged Periods
+            </p>
+            {history.map((log) => (
+              <p key={log.id} className="text-sm text-gray-600">
+                {new Date(log.periodStartDate).toLocaleDateString()}
+              </p>
+            ))}
+          </GlassCard>
+        )}
+      </div>
+    </SlideUp>
+  );
+}
+
+export default CycleTracker;
