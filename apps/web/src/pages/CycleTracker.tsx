@@ -59,7 +59,7 @@ function CycleTracker() {
     try {
       const today = new Date().toISOString().split("T")[0];
       await api.logPeriod(today);
-      await fetchData(); // refresh status and history with the new log included
+      await fetchData();
     } catch (err) {
       console.log("Failed to log period:", err);
     } finally {
@@ -96,6 +96,43 @@ function CycleTracker() {
               </p>
               <p className="text-2xl font-bold font-display text-petal-900">{status.phaseInfo.name}</p>
               <p className="text-sm text-gray-500 mt-1">{status.phaseInfo.mood}</p>
+            </GlassCard>
+
+            <GlassCard className="mb-4">
+              <p className="text-xs uppercase tracking-wide text-petal-600 font-medium mb-2">
+                Expect This Phase
+              </p>
+
+              <div className="mb-3">
+                <p className="text-xs text-gray-400 mb-1">Energy Level</p>
+                <p className="text-sm text-gray-700">{status.phaseInfo.energy}</p>
+              </div>
+
+              <div className="mb-3">
+                <p className="text-xs text-gray-400 mb-1">Common Symptoms</p>
+                <div className="flex flex-wrap gap-1">
+                  {status.phaseInfo.symptoms.map((s) => (
+                    <span key={s} className="text-xs bg-petal-100 text-petal-900 px-2 py-1 rounded-full">
+                      {s}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <div className="mb-3">
+                <p className="text-xs text-gray-400 mb-1">Recommended Foods</p>
+                <p className="text-sm text-gray-700">{status.phaseInfo.recommendedFoods.join(", ")}</p>
+              </div>
+
+              <div className="mb-3">
+                <p className="text-xs text-gray-400 mb-1">Recommended Workouts</p>
+                <p className="text-sm text-gray-700">{status.phaseInfo.recommendedWorkouts.join(", ")}</p>
+              </div>
+
+              <div>
+                <p className="text-xs text-gray-400 mb-1">Self-Care Ideas</p>
+                <p className="text-sm text-gray-700">{status.phaseInfo.selfCare.join(", ")}</p>
+              </div>
             </GlassCard>
 
             <div className="grid grid-cols-2 gap-3 mb-4">
