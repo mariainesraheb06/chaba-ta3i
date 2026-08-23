@@ -1,5 +1,6 @@
 // apps/web/src/pages/CycleTracker.tsx
 import { useEffect, useState } from "react";
+import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer } from "recharts";
 import { api } from "../lib/api";
 import GlassCard from "../components/GlassCard";
 import GradientButton from "../components/GradientButton";
@@ -27,6 +28,29 @@ interface CycleStatus {
 interface CycleLog {
   id: string;
   periodStartDate: string;
+}
+
+// Calculates the day-gap between each consecutive logged period, for charting.
+function calculateCycleLengths(history: CycleLog[]) {
+  const chronological = [...history].reverse();
+  const lengths: { period: string; length: number }[] = [];
+
+  for (let i = 1; i < chronological.length; i++) {
+    const days = Math.round(
+      (new Date(chronological[i].periodStartDate).getTime() -
+        new Date(chronological[i - 1].periodStartDate).getTime()) /
+        (1000 * 60 * 60 * 24)
+    );
+    lengths.push({
+      period: new Date(chronological[i].periodStartDate).toLocaleDateString(undefined, {
+        month: "short",
+        day: "numeric",
+      }),
+      length: days,
+    });
+  }
+
+  return lengths;
 }
 
 function CycleTracker() {
@@ -147,6 +171,27 @@ function CycleTracker() {
                 </p>
               </GlassCard>
             </div>
+
+            <GlassCard className="mb-4 text-center">
+              <p className="text-xs text-gray-500 mb-1">Average Cycle Length</p>
+              <p className="text-xl font-bold text-petal-600">{status.averageCycleLength} days</p>
+            </GlassCard>
+
+            {history.length >= 2 && (
+              <GlassCard className="mb-4">
+                <p className="text-xs uppercase tracking-wide text-petal-600 font-medium mb-3">
+                  Cycle Length Over Time
+                </p>
+                <ResponsiveContainer width="100%" height={150}>
+                  <LineChart data={calculateCycleLengths(history)}>
+                    <XAxis dataKey="period" tick={{ fontSize: 10 }} />
+                    <YAxis tick={{ fontSize: 10 }} />
+                    <Tooltip />
+                    <Line type="monotone" dataKey="length" stroke="#F95A9C" strokeWidth={2} />
+                  </LineChart>
+                </ResponsiveContainer>
+              </GlassCard>
+            )}
           </>
         )}
 
