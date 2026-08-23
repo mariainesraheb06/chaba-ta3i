@@ -23,10 +23,11 @@ function calculateDistance(lat1: number, lng1: number, lat2: number, lng2: numbe
 }
 
 // Maps our app's simple categories to OpenStreetMap's tagging system.
+// The "~" operator matches any alternative in the pipe-separated list, widening the search.
 const CATEGORY_QUERIES: Record<string, string> = {
   gym: 'node["leisure"="fitness_centre"]',
-  healthy_food: 'node["shop"="health_food"]',
-  park: 'node["leisure"="park"]',
+  healthy_food: 'node["shop"~"health_food|organic"]',
+  park: 'node["leisure"~"park|garden"]',
   yoga: 'node["sport"="yoga"]',
 };
 
@@ -41,43 +42,54 @@ export async function findNearbyPlaces(
     throw new Error(`Unknown category: ${category}`);
   }
 
-  // Overpass QL: find nodes matching the tag within radiusMeters of (lat, lng).
   const overpassQuery = `
     [out:json][timeout:25];
     ${queryTag}(around:${radiusMeters},${lat},${lng});
     out body;
   `;
 
-       const response = await fetch("https://overpass-api.de/api/interpreter", {
-    method: "POST",
-    body: `data=${encodeURIComponent(overpassQuery)}`,
-    headers: {
-      "Content-Type": "application/x-www-form-urlencoded",
-      "Accept": "application/json",
-      "User-Agent": "ChabaTa3i/1.0 (educational project)",
-    },
-  });
+  // Try up to 2 times, since the free public Overpass server occasionally
+  // times out under load — a quick retry often succeeds on the second attempt.
+  let lastError: unknown;
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      const response = await fetch("https://overpass-api.de/api/interpreter", {
+        method: "POST",
+        body: `data=${encodeURIComponent(overpassQuery)}`,
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded",
+          "Accept": "application/json",
+          "User-Agent": "ChabaTa3i/1.0 (educational project)",
+        },
+      });
 
-    if (!response.ok) {
-    const errorText = await response.text();
-    console.log("Overpass API error:", response.status, errorText);
-    throw new Error(`Overpass API request failed: ${response.status}`);
+      if (!response.ok) {
+        const errorText = await response.text();
+        console.log("Overpass API error:", response.status, errorText);
+        throw new Error(`Overpass API request failed: ${response.status}`);
+      }
+
+      const data = await response.json();
+
+      const places: Place[] = data.elements
+        .filter((el: any) => el.tags?.name)
+        .map((el: any) => ({
+          id: el.id.toString(),
+          name: el.tags.name,
+          category,
+          lat: el.lat,
+          lng: el.lon,
+          distanceKm: Math.round(calculateDistance(lat, lng, el.lat, el.lon) * 10) / 10,
+        }))
+        .sort((a: Place, b: Place) => a.distanceKm - b.distanceKm)
+        .slice(0, 10);
+
+      return places;
+    } catch (err) {
+      lastError = err;
+      console.log(`Overpass attempt ${attempt + 1} failed, ${attempt === 0 ? "retrying..." : "giving up."}`);
+    }
   }
 
-  const data = await response.json();
-
-  const places: Place[] = data.elements
-    .filter((el: any) => el.tags?.name) // skip unnamed nodes, not useful to show
-    .map((el: any) => ({
-      id: el.id.toString(),
-      name: el.tags.name,
-      category,
-      lat: el.lat,
-      lng: el.lon,
-      distanceKm: Math.round(calculateDistance(lat, lng, el.lat, el.lon) * 10) / 10,
-    }))
-    .sort((a: Place, b: Place) => a.distanceKm - b.distanceKm)
-    .slice(0, 10); // top 10 closest
-
-  return places;
+  throw lastError;
 }
