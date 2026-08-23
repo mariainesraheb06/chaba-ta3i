@@ -30,7 +30,6 @@ interface CycleLog {
   periodStartDate: string;
 }
 
-// Calculates the day-gap between each consecutive logged period, for charting.
 function calculateCycleLengths(history: CycleLog[]) {
   const chronological = [...history].reverse();
   const lengths: { period: string; length: number }[] = [];
@@ -96,9 +95,13 @@ function CycleTracker() {
   return (
     <SlideUp>
       <div className="max-w-xl mx-auto mt-8 p-6">
-        <h2 className="text-2xl font-bold font-display text-petal-900 mb-4 text-center">
+        <h2 className="text-2xl font-bold font-display text-petal-900 mb-2 text-center">
           Cycle Tracker
         </h2>
+
+        <p className="text-xs text-gray-400 text-center mb-4 px-4">
+          Predictions are estimates based on your logged data, not medical advice. If you have concerns about your cycle, please consult a doctor.
+        </p>
 
         <GlassCard className="mb-4 text-center">
           <GradientButton onClick={handleLogPeriod} disabled={logging}>
