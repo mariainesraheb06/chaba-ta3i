@@ -12,6 +12,7 @@ import Community from "./pages/Community";
 import Boards from "./pages/Boards";
 import BoardDetail from "./pages/BoardDetail";
 import CycleTracker from "./pages/CycleTracker";
+import LocationRecs from "./pages/LocationRecs";
 
 function App() {
   return (
@@ -26,6 +27,7 @@ function App() {
         <Link to="/community" style={{ marginRight: "12px" }}>Community</Link>
         <Link to="/boards" style={{ marginRight: "12px" }}>Boards</Link>
         <Link to="/cycle" style={{ marginRight: "12px" }}>Cycle</Link>
+        <Link to="/nearby" style={{ marginRight: "12px" }}>Nearby</Link>
         <Link to="/profile" style={{ marginRight: "12px" }}>Profile</Link>
         <Link to="/test-upload">Test Upload</Link>
       </nav>
@@ -42,6 +44,7 @@ function App() {
         <Route path="/test-upload" element={<TestUpload />} />
         <Route path="/boards/:id" element={<BoardDetail />} />
         <Route path="/cycle" element={<CycleTracker />} />
+        <Route path="/nearby" element={<LocationRecs />} />
       </Routes>
     </BrowserRouter>
   );

@@ -107,4 +107,7 @@ export const api = {
     apiFetch("/cycle/log", { method: "POST", body: JSON.stringify({ periodStartDate }) }),
 
   getCycleHistory: () => apiFetch("/cycle/history"),
+
+  getNearbyPlaces: (lat: number, lng: number, category: string) =>
+    apiFetch(`/locations/nearby?lat=${lat}&lng=${lng}&category=${category}`),
 };
