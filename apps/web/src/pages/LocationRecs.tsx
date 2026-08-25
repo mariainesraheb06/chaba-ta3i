@@ -31,21 +31,25 @@ function LocationRecs() {
     setActiveCategory(category);
     setLoading(true);
 
-    // TEMPORARY for local testing — geolocation isn't working in this dev environment.
-    // Replace with real navigator.geolocation.getCurrentPosition before deploying.
-    const lat = 36.7538;
-    const lng = 3.0588;
+    navigator.geolocation.getCurrentPosition(
+      async (position) => {
+        const lat = position.coords.latitude;
+        const lng = position.coords.longitude;
 
-    (async () => {
-      try {
-        const data = await api.getNearbyPlaces(lat, lng, category);
-        setPlaces(data);
-      } catch (err) {
-        setError(err instanceof Error ? err.message : "Failed to fetch places");
-      } finally {
+        try {
+          const data = await api.getNearbyPlaces(lat, lng, category);
+          setPlaces(data);
+        } catch (err) {
+          setError(err instanceof Error ? err.message : "Failed to fetch places");
+        } finally {
+          setLoading(false);
+        }
+      },
+      () => {
+        setError("Location permission denied. Enable location access to see nearby recommendations.");
         setLoading(false);
       }
-    })();
+    );
   }
 
   return (
