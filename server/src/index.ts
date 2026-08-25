@@ -13,6 +13,7 @@ import { requireAuth, type AuthRequest } from "./middleware/auth.middleware.js";
 import boardRoutes from "./routes/boards.routes.js";
 import cycleRoutes from "./routes/cycle.routes.js";
 import locationRoutes from "./routes/locations.routes.js";
+import adviceRoutes from "./routes/advice.routes.js";
 
 
 const app = express();
@@ -39,6 +40,7 @@ app.use("/posts", postRoutes);
 app.use("/boards", boardRoutes);
 app.use("/cycle", cycleRoutes);
 app.use("/locations", locationRoutes);
+app.use("/advice", adviceRoutes);
 
 app.listen(PORT, () => {
   console.log(`Server running on http://localhost:${PORT}`);
