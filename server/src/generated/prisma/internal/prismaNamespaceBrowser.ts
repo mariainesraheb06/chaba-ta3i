@@ -63,7 +63,8 @@ export const ModelName = {
   Comment: 'Comment',
   Board: 'Board',
   BoardImage: 'BoardImage',
-  CycleLog: 'CycleLog'
+  CycleLog: 'CycleLog',
+  Notification: 'Notification'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -231,6 +232,18 @@ export const CycleLogScalarFieldEnum = {
 } as const
 
 export type CycleLogScalarFieldEnum = (typeof CycleLogScalarFieldEnum)[keyof typeof CycleLogScalarFieldEnum]
+
+
+export const NotificationScalarFieldEnum = {
+  id: 'id',
+  type: 'type',
+  message: 'message',
+  read: 'read',
+  createdAt: 'createdAt',
+  userId: 'userId'
+} as const
+
+export type NotificationScalarFieldEnum = (typeof NotificationScalarFieldEnum)[keyof typeof NotificationScalarFieldEnum]
 
 
 export const SortOrder = {

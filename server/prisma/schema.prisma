@@ -34,6 +34,7 @@ model User {
   comments         Comment[]
   boards Board[]
   cycleLogs CycleLog[]
+  notifications Notification[]
 }
 
 model Habit {
@@ -170,6 +171,17 @@ model CycleLog {
   periodEndDate   DateTime?
   cycleLength     Int?     // days, calculated once the next period starts
   createdAt       DateTime @default(now())
+
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+}
+
+model Notification {
+  id        String   @id @default(uuid())
+  type      String   // e.g. "streak_milestone", "achievement", "post_like", "post_comment"
+  message   String
+  read      Boolean  @default(false)
+  createdAt DateTime @default(now())
 
   userId    String
   user      User     @relation(fields: [userId], references: [id])

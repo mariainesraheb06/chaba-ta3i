@@ -82,3 +82,8 @@ export type BoardImage = Prisma.BoardImageModel
  * 
  */
 export type CycleLog = Prisma.CycleLogModel
+/**
+ * Model Notification
+ * 
+ */
+export type Notification = Prisma.NotificationModel
