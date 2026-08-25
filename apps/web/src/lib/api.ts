@@ -110,4 +110,6 @@ export const api = {
 
   getNearbyPlaces: (lat: number, lng: number, category: string) =>
     apiFetch(`/locations/nearby?lat=${lat}&lng=${lng}&category=${category}`),
+
+  getDailyAdvice: () => apiFetch("/advice/daily"),
 };
