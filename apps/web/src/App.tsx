@@ -13,11 +13,12 @@ import Boards from "./pages/Boards";
 import BoardDetail from "./pages/BoardDetail";
 import CycleTracker from "./pages/CycleTracker";
 import LocationRecs from "./pages/LocationRecs";
+import NotificationBell from "./components/NotificationBell";
 
 function App() {
   return (
     <BrowserRouter>
-      <nav style={{ marginBottom: "16px" }}>
+      <nav style={{ marginBottom: "16px", display: "flex", alignItems: "center" }}>
         <Link to="/" style={{ marginRight: "12px" }}>Home</Link>
         <Link to="/dashboard" style={{ marginRight: "12px" }}>Dashboard</Link>
         <Link to="/login" style={{ marginRight: "12px" }}>Login</Link>
@@ -29,7 +30,8 @@ function App() {
         <Link to="/cycle" style={{ marginRight: "12px" }}>Cycle</Link>
         <Link to="/nearby" style={{ marginRight: "12px" }}>Nearby</Link>
         <Link to="/profile" style={{ marginRight: "12px" }}>Profile</Link>
-        <Link to="/test-upload">Test Upload</Link>
+        <Link to="/test-upload" style={{ marginRight: "12px" }}>Test Upload</Link>
+        <NotificationBell />
       </nav>
       <Routes>
         <Route path="/" element={<Landing />} />

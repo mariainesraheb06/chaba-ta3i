@@ -112,4 +112,9 @@ export const api = {
     apiFetch(`/locations/nearby?lat=${lat}&lng=${lng}&category=${category}`),
 
   getDailyAdvice: () => apiFetch("/advice/daily"),
+
+  getNotifications: () => apiFetch("/notifications"),
+
+  markNotificationRead: (id: string) =>
+    apiFetch(`/notifications/${id}/read`, { method: "PUT" }),
 };
