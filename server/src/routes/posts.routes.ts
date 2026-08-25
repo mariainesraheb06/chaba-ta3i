@@ -2,6 +2,7 @@
 import { Router } from "express";
 import { prisma } from "../lib/prisma.js";
 import { requireAuth, type AuthRequest } from "../middleware/auth.middleware.js";
+import { createNotification } from "../services/notification.service.js";
 
 const router = Router();
 
@@ -117,6 +118,11 @@ router.post("/:id/like", requireAuth, async (req: AuthRequest, res) => {
       update: {},
       create: { userId: req.userId!, postId },
     });
+
+    const post = await prisma.post.findUnique({ where: { id: postId } });
+    if (post && post.userId !== req.userId) {
+      await createNotification(post.userId, "post_like", "Someone liked your post!");
+    }
 
     res.status(201).json({ liked: true });
   } catch (error) {
