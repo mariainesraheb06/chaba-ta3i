@@ -4,6 +4,7 @@ import { Link, useLocation } from "react-router-dom";
 import {
   LayoutDashboard,
   BookOpen,
+  MessageCircle,
   BarChart3,
   Users,
   LayoutGrid,
@@ -16,6 +17,7 @@ import NotificationBell from "./NotificationBell";
 const navItems = [
   { to: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
   { to: "/journal", label: "Journal", icon: BookOpen },
+  { to: "/chat", label: "Chat", icon: MessageCircle },
   { to: "/report", label: "Progress", icon: BarChart3 },
   { to: "/community", label: "Community", icon: Users },
   { to: "/boards", label: "Boards", icon: LayoutGrid },
