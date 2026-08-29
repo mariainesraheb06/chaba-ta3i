@@ -3,13 +3,13 @@ import type { ReactNode } from "react";
 
 interface GlassCardProps {
   children: ReactNode;
-  className?: string; // lets pages add extra spacing/width without editing this file
+  className?: string;
 }
 
 function GlassCard({ children, className = "" }: GlassCardProps) {
   return (
     <div
-      className={`bg-white/60 backdrop-blur-md border border-white/40 rounded-2xl shadow-lg p-6 ${className}`}
+      className={`bg-white/[0.04] backdrop-blur-md border border-white/10 rounded-2xl shadow-lg shadow-black/40 p-6 ${className}`}
     >
       {children}
     </div>
