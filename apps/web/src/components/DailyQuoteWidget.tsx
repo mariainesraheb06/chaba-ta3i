@@ -20,10 +20,10 @@ function DailyQuoteWidget() {
 
   return (
     <GlassCard>
-      <p className="text-xs uppercase tracking-wide text-petal-600 font-medium mb-2">
+      <p className="text-xs uppercase tracking-wide text-petal-400 font-medium mb-2">
         Today's Advice
       </p>
-      <p className="font-display text-lg text-gray-700 italic">
+      <p className="font-display text-lg text-gray-200 italic">
         {advice ? `"${advice}"` : "Loading..."}
       </p>
     </GlassCard>
