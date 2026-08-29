@@ -39,12 +39,12 @@ function Navbar() {
 
   return (
     <nav
-  className={`sticky top-0 z-40 transition-all duration-300 ${
-    scrolled
-      ? "bg-black/60 backdrop-blur-md border-b border-white/10 shadow-lg shadow-black/40"
-      : "bg-transparent border-b border-transparent"
-  }`}
->
+      className={`sticky top-0 z-40 transition-all duration-300 ${
+        scrolled
+          ? "bg-black/60 backdrop-blur-md border-b border-white/10 shadow-lg shadow-black/40"
+          : "bg-transparent border-b border-transparent"
+      }`}
+    >
       <div className="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
         <Link to="/" className="flex items-center gap-1.5 shrink-0">
           <span className="text-xl">🌸</span>
@@ -54,53 +54,46 @@ function Navbar() {
         </Link>
 
         <div className="hidden md:flex items-center gap-1">
-  {navItems.map(({ to, label, icon: Icon }) => {
-    const active = location.pathname === to;
-    return (
-      <Link
-        key={to}
-        to={to}
-        className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-medium transition ${
-          active
-            ? "bg-petal-600/20 text-petal-200"
-            : "text-gray-400 hover:bg-white/5 hover:text-petal-200"
-        }`}
-      >
-        <Icon size={16} />
-        {label}
-      </Link>
-    );
-  })}
-</div>
-
-<div className="flex items-center gap-3 shrink-0">
-  <NotificationBell />
-  <Link to="/profile" className="text-gray-400 hover:text-petal-300">
-    <User size={20} />
-  </Link>
-</div>
+          {navItems.map(({ to, label, icon: Icon }) => {
+            const active = location.pathname === to;
+            return (
+              <Link
+                key={to}
+                to={to}
+                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-medium transition ${
+                  active
+                    ? "bg-petal-600/20 text-petal-200"
+                    : "text-gray-400 hover:bg-white/5 hover:text-petal-200"
+                }`}
+              >
+                <Icon size={16} />
+                {label}
+              </Link>
+            );
+          })}
+        </div>
 
         <div className="flex items-center gap-3 shrink-0">
           <NotificationBell />
-          <Link to="/profile" className="text-gray-500 hover:text-petal-700">
+          <Link to="/profile" className="text-gray-400 hover:text-petal-300">
             <User size={20} />
           </Link>
         </div>
       </div>
 
       <div className="md:hidden flex gap-3 overflow-x-auto px-4 pb-2 text-sm">
-  {navItems.map(({ to, label }) => (
-    <Link
-      key={to}
-      to={to}
-      className={`whitespace-nowrap px-2 py-1 rounded-full ${
-        location.pathname === to ? "bg-petal-600/20 text-petal-200" : "text-gray-400"
-      }`}
-    >
-      {label}
-    </Link>
-  ))}
-</div>
+        {navItems.map(({ to, label }) => (
+          <Link
+            key={to}
+            to={to}
+            className={`whitespace-nowrap px-2 py-1 rounded-full ${
+              location.pathname === to ? "bg-petal-600/20 text-petal-200" : "text-gray-400"
+            }`}
+          >
+            {label}
+          </Link>
+        ))}
+      </div>
     </nav>
   );
 }

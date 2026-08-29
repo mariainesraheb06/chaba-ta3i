@@ -96,7 +96,7 @@ function Dashboard() {
         <h1 className="text-3xl font-bold font-display bg-linear-to-r from-petal-200 to-petal-900 bg-clip-text text-transparent text-center">
           Chaba Ta3i 🌸
         </h1>
-        <p className="text-gray-500 text-center mb-6">Your glow-up journey starts here.</p>
+        <p className="text-gray-400 text-center mb-6">Your glow-up journey starts here.</p>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
           <DailyQuoteWidget />
@@ -108,7 +108,7 @@ function Dashboard() {
 
         <AddHabitForm onAdd={handleAddHabit} />
 
-        {error && <p className="text-red-500 mb-3">{error}</p>}
+        {error && <p className="text-red-400 mb-3">{error}</p>}
 
         {loading ? (
           <Skeleton className="h-20 w-full mb-2" />

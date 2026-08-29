@@ -7,6 +7,7 @@
   --color-petal-400: #F98AB7;
   --color-petal-600: #F95A9C;
   --color-petal-900: #FF1A5D;
+  --color-magenta: #B026A8;
 
   --font-display: "Playfair Display", serif;
   --font-body: "Poppins", sans-serif;
@@ -15,6 +16,19 @@
 body {
   font-family: var(--font-body);
   min-height: 100vh;
-  background-color: #0a0a0c;
+  background-color: #07070a;
   color: #e5e5e8;
 }
+
+/* Slow ambient drift for glow orbs / nebula blobs */
+@keyframes drift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(20px, -30px) scale(1.05); }
+}
+.animate-drift { animation: drift 12s ease-in-out infinite; }
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+.animate-pulse-glow { animation: pulse-glow 3s ease-in-out infinite; }
