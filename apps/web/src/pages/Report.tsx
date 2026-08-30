@@ -37,22 +37,23 @@ function Report() {
   }, []);
 
   if (loading) return <p className="text-center text-gray-400 mt-10">Loading your report...</p>;
-  if (!report) return <p className="text-center text-red-500 mt-10">Couldn't load report.</p>;
+  if (!report) return <p className="text-center text-red-400 mt-10">Couldn't load report.</p>;
 
   return (
     <SlideUp>
       <div className="max-w-xl mx-auto mt-8 p-6">
-        <h2 className="text-2xl font-bold font-display text-petal-900 mb-2 text-center">
+        <h2 className="text-2xl font-bold font-display text-petal-200 mb-2 text-center">
           Your Weekly Glow Report 🌸
         </h2>
         <p className="text-center text-gray-500 mb-6">Last 7 days</p>
 
-        <GlassCard className="text-center mb-4">
-          <div className="text-5xl font-bold font-display bg-linear-to-r from-petal-200 to-petal-900 bg-clip-text text-transparent">
+        <GlassCard className="text-center mb-4 relative overflow-hidden">
+          <div className="absolute inset-0 bg-petal-900/10 blur-2xl" />
+          <div className="relative text-5xl font-bold font-display bg-linear-to-r from-petal-200 to-petal-900 bg-clip-text text-transparent">
             {report.overallGlowScore}
           </div>
-          <p className="text-gray-500">Overall Glow Score</p>
-          <p className="text-petal-600 font-medium mt-1">
+          <p className="relative text-gray-500">Overall Glow Score</p>
+          <p className="relative text-petal-300 font-medium mt-1">
             Level {report.glowLevel.level} · {report.glowLevel.name}
           </p>
         </GlassCard>
@@ -64,12 +65,12 @@ function Report() {
             report.pillarScores.map((p) => (
               <div key={p.pillar} className="mb-3">
                 <div className="flex justify-between text-sm mb-1">
-                  <span className="capitalize font-medium">{p.pillar}</span>
-                  <span>{p.completionRate}%</span>
+                  <span className="capitalize font-medium text-gray-200">{p.pillar}</span>
+                  <span className="text-gray-400">{p.completionRate}%</span>
                 </div>
-                <div className="w-full bg-gray-200 rounded-full h-3">
+                <div className="w-full bg-white/5 rounded-full h-3 overflow-hidden">
                   <div
-                    className="bg-linear-to-r from-petal-400 to-petal-900 h-3 rounded-full transition-all"
+                    className="bg-linear-to-r from-petal-400 to-petal-900 h-3 rounded-full transition-all shadow-[0_0_10px_rgba(249,90,156,0.5)]"
                     style={{ width: `${p.completionRate}%` }}
                   />
                 </div>
