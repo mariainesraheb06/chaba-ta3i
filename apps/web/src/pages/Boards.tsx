@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { api } from "../lib/api";
 import GlassCard from "../components/GlassCard";
-import GradientButton from "../components/GradientButton";
+import NeonButton from "../components/NeonButton";
 import SlideUp from "../components/SlideUp";
 
 interface Board {
@@ -51,10 +51,10 @@ function Boards() {
     <SlideUp>
       <div className="max-w-xl mx-auto mt-8 p-6">
         <div className="flex items-center justify-between mb-4">
-          <h2 className="text-2xl font-bold font-display text-petal-900">My Boards</h2>
-          <GradientButton onClick={() => setShowModal(true)} className="text-sm px-4 py-2">
+          <h2 className="text-2xl font-bold font-display text-petal-200">My Boards</h2>
+          <NeonButton onClick={() => setShowModal(true)} className="text-sm px-4 py-2">
             + New Board
-          </GradientButton>
+          </NeonButton>
         </div>
 
         {loading ? (
@@ -67,15 +67,15 @@ function Boards() {
           <div className="grid grid-cols-2 gap-3">
             {boards.map((board) => (
               <Link key={board.id} to={`/boards/${board.id}`}>
-                <GlassCard className="p-0 overflow-hidden">
-                  <div className="h-32 bg-petal-100 flex items-center justify-center">
+                <GlassCard className="p-0 overflow-hidden hover:border-petal-400/40 transition">
+                  <div className="h-32 bg-petal-900/10 flex items-center justify-center">
                     {board.coverImage ? (
                       <img src={board.coverImage} className="w-full h-full object-cover" />
                     ) : (
                       <span className="text-3xl">🌸</span>
                     )}
                   </div>
-                  <p className="p-2 text-sm font-medium text-gray-700 truncate">{board.name}</p>
+                  <p className="p-2 text-sm font-medium text-gray-200 truncate">{board.name}</p>
                 </GlassCard>
               </Link>
             ))}
@@ -86,23 +86,23 @@ function Boards() {
       {showModal && (
         <div
           onClick={() => setShowModal(false)}
-          className="fixed inset-0 bg-black/40 flex items-center justify-center z-50 p-6"
+          className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-6"
         >
           <div onClick={(e) => e.stopPropagation()} className="w-full max-w-sm">
             <GlassCard>
-              <h3 className="font-display font-semibold text-petal-900 mb-3">New Board</h3>
+              <h3 className="font-display font-semibold text-petal-200 mb-3">New Board</h3>
               <form onSubmit={handleCreateBoard}>
                 <input
                   type="text"
                   value={newBoardName}
                   onChange={(e) => setNewBoardName(e.target.value)}
                   placeholder="Board name..."
-                  className="w-full border border-petal-200 rounded-lg p-2 mb-3"
+                  className="w-full border border-white/10 rounded-lg p-2 mb-3 bg-white/5 text-gray-200 placeholder:text-gray-500"
                   autoFocus
                 />
-                <GradientButton type="submit" className="w-full">
+                <NeonButton type="submit" className="w-full">
                   Create
-                </GradientButton>
+                </NeonButton>
               </form>
             </GlassCard>
           </div>

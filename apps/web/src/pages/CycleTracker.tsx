@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer } from "recharts";
 import { api } from "../lib/api";
 import GlassCard from "../components/GlassCard";
-import GradientButton from "../components/GradientButton";
+import NeonButton from "../components/NeonButton";
 import SlideUp from "../components/SlideUp";
 
 interface CycleStatus {
@@ -95,18 +95,18 @@ function CycleTracker() {
   return (
     <SlideUp>
       <div className="max-w-xl mx-auto mt-8 p-6">
-        <h2 className="text-2xl font-bold font-display text-petal-900 mb-2 text-center">
+        <h2 className="text-2xl font-bold font-display text-petal-200 mb-2 text-center">
           Cycle Tracker
         </h2>
 
-        <p className="text-xs text-gray-400 text-center mb-4 px-4">
+        <p className="text-xs text-gray-500 text-center mb-4 px-4">
           Predictions are estimates based on your logged data, not medical advice. If you have concerns about your cycle, please consult a doctor.
         </p>
 
         <GlassCard className="mb-4 text-center">
-          <GradientButton onClick={handleLogPeriod} disabled={logging}>
+          <NeonButton onClick={handleLogPeriod} disabled={logging}>
             {logging ? "Logging..." : "Log Period Start Today"}
-          </GradientButton>
+          </NeonButton>
         </GlassCard>
 
         {!status ? (
@@ -118,28 +118,28 @@ function CycleTracker() {
         ) : (
           <>
             <GlassCard className="mb-4 text-center">
-              <p className="text-xs uppercase tracking-wide text-petal-600 font-medium mb-1">
+              <p className="text-xs uppercase tracking-wide text-petal-400 font-medium mb-1">
                 Current Phase — Day {status.cycleDay}
               </p>
-              <p className="text-2xl font-bold font-display text-petal-900">{status.phaseInfo.name}</p>
-              <p className="text-sm text-gray-500 mt-1">{status.phaseInfo.mood}</p>
+              <p className="text-2xl font-bold font-display text-petal-200">{status.phaseInfo.name}</p>
+              <p className="text-sm text-gray-400 mt-1">{status.phaseInfo.mood}</p>
             </GlassCard>
 
             <GlassCard className="mb-4">
-              <p className="text-xs uppercase tracking-wide text-petal-600 font-medium mb-2">
+              <p className="text-xs uppercase tracking-wide text-petal-400 font-medium mb-2">
                 Expect This Phase
               </p>
 
               <div className="mb-3">
-                <p className="text-xs text-gray-400 mb-1">Energy Level</p>
-                <p className="text-sm text-gray-700">{status.phaseInfo.energy}</p>
+                <p className="text-xs text-gray-500 mb-1">Energy Level</p>
+                <p className="text-sm text-gray-300">{status.phaseInfo.energy}</p>
               </div>
 
               <div className="mb-3">
-                <p className="text-xs text-gray-400 mb-1">Common Symptoms</p>
+                <p className="text-xs text-gray-500 mb-1">Common Symptoms</p>
                 <div className="flex flex-wrap gap-1">
                   {status.phaseInfo.symptoms.map((s) => (
-                    <span key={s} className="text-xs bg-petal-100 text-petal-900 px-2 py-1 rounded-full">
+                    <span key={s} className="text-xs bg-petal-600/20 text-petal-200 px-2 py-1 rounded-full">
                       {s}
                     </span>
                   ))}
@@ -147,29 +147,29 @@ function CycleTracker() {
               </div>
 
               <div className="mb-3">
-                <p className="text-xs text-gray-400 mb-1">Recommended Foods</p>
-                <p className="text-sm text-gray-700">{status.phaseInfo.recommendedFoods.join(", ")}</p>
+                <p className="text-xs text-gray-500 mb-1">Recommended Foods</p>
+                <p className="text-sm text-gray-300">{status.phaseInfo.recommendedFoods.join(", ")}</p>
               </div>
 
               <div className="mb-3">
-                <p className="text-xs text-gray-400 mb-1">Recommended Workouts</p>
-                <p className="text-sm text-gray-700">{status.phaseInfo.recommendedWorkouts.join(", ")}</p>
+                <p className="text-xs text-gray-500 mb-1">Recommended Workouts</p>
+                <p className="text-sm text-gray-300">{status.phaseInfo.recommendedWorkouts.join(", ")}</p>
               </div>
 
               <div>
-                <p className="text-xs text-gray-400 mb-1">Self-Care Ideas</p>
-                <p className="text-sm text-gray-700">{status.phaseInfo.selfCare.join(", ")}</p>
+                <p className="text-xs text-gray-500 mb-1">Self-Care Ideas</p>
+                <p className="text-sm text-gray-300">{status.phaseInfo.selfCare.join(", ")}</p>
               </div>
             </GlassCard>
 
             <div className="grid grid-cols-2 gap-3 mb-4">
               <GlassCard className="text-center">
                 <p className="text-xs text-gray-500 mb-1">Next Period (predicted)</p>
-                <p className="font-semibold text-petal-600">{status.predictedNextPeriod}</p>
+                <p className="font-semibold text-petal-300">{status.predictedNextPeriod}</p>
               </GlassCard>
               <GlassCard className="text-center">
                 <p className="text-xs text-gray-500 mb-1">Fertile Window</p>
-                <p className="font-semibold text-petal-600 text-sm">
+                <p className="font-semibold text-petal-300 text-sm">
                   {status.fertileWindowStart} – {status.fertileWindowEnd}
                 </p>
               </GlassCard>
@@ -177,19 +177,19 @@ function CycleTracker() {
 
             <GlassCard className="mb-4 text-center">
               <p className="text-xs text-gray-500 mb-1">Average Cycle Length</p>
-              <p className="text-xl font-bold text-petal-600">{status.averageCycleLength} days</p>
+              <p className="text-xl font-bold text-petal-300">{status.averageCycleLength} days</p>
             </GlassCard>
 
             {history.length >= 2 && (
               <GlassCard className="mb-4">
-                <p className="text-xs uppercase tracking-wide text-petal-600 font-medium mb-3">
+                <p className="text-xs uppercase tracking-wide text-petal-400 font-medium mb-3">
                   Cycle Length Over Time
                 </p>
                 <ResponsiveContainer width="100%" height={150}>
                   <LineChart data={calculateCycleLengths(history)}>
-                    <XAxis dataKey="period" tick={{ fontSize: 10 }} />
-                    <YAxis tick={{ fontSize: 10 }} />
-                    <Tooltip />
+                    <XAxis dataKey="period" tick={{ fontSize: 10, fill: "#9ca3af" }} />
+                    <YAxis tick={{ fontSize: 10, fill: "#9ca3af" }} />
+                    <Tooltip contentStyle={{ background: "#18181b", border: "1px solid rgba(255,255,255,0.1)" }} />
                     <Line type="monotone" dataKey="length" stroke="#F95A9C" strokeWidth={2} />
                   </LineChart>
                 </ResponsiveContainer>
@@ -200,11 +200,11 @@ function CycleTracker() {
 
         {history.length > 0 && (
           <GlassCard>
-            <p className="text-xs uppercase tracking-wide text-petal-600 font-medium mb-2">
+            <p className="text-xs uppercase tracking-wide text-petal-400 font-medium mb-2">
               Logged Periods
             </p>
             {history.map((log) => (
-              <p key={log.id} className="text-sm text-gray-600">
+              <p key={log.id} className="text-sm text-gray-400">
                 {new Date(log.periodStartDate).toLocaleDateString()}
               </p>
             ))}

@@ -55,7 +55,7 @@ function LocationRecs() {
   return (
     <SlideUp>
       <div className="max-w-xl mx-auto mt-8 p-6">
-        <h2 className="text-2xl font-bold font-display text-petal-900 mb-4 text-center">
+        <h2 className="text-2xl font-bold font-display text-petal-200 mb-4 text-center">
           Nearby For You
         </h2>
 
@@ -66,8 +66,8 @@ function LocationRecs() {
               onClick={() => requestLocationAndSearch(cat.key)}
               className={`p-3 rounded-xl text-sm font-medium transition ${
                 activeCategory === cat.key
-                  ? "bg-petal-600 text-white"
-                  : "bg-white/60 text-gray-700 hover:bg-petal-100"
+                  ? "bg-petal-600 text-white shadow-[0_0_15px_rgba(249,90,156,0.4)]"
+                  : "bg-white/5 border border-white/10 text-gray-300 hover:border-petal-400/40"
               }`}
             >
               {cat.emoji} {cat.label}
@@ -76,7 +76,7 @@ function LocationRecs() {
         </div>
 
         {loading && <p className="text-gray-400 text-center">Finding nearby places...</p>}
-        {error && <p className="text-red-500 text-center text-sm">{error}</p>}
+        {error && <p className="text-red-400 text-center text-sm">{error}</p>}
 
         {!loading && activeCategory && places.length === 0 && !error && (
           <GlassCard>
@@ -90,11 +90,10 @@ function LocationRecs() {
           <GlassCard key={place.id} className="mb-3">
             <div className="flex items-center justify-between">
               <div>
-                <p className="font-medium text-gray-800">{place.name}</p>
+                <p className="font-medium text-gray-200">{place.name}</p>
                 <p className="text-xs text-gray-500">{place.distanceKm} km away</p>
               </div>
               
-                <a
                 href={`https://www.google.com/maps/search/?api=1&query=${place.lat},${place.lng}`}
                 target="_blank"
                 rel="noopener noreferrer"
